@@ -1077,9 +1077,9 @@
       { year: 1871, series: 'RG 10 (ED 7)', collectionId: '1538354', status: 'Confirmed (FamilySearch)', hint: 'HH 56: James Worswick (57, Farmer), Mary (42), Thomas Thornber (18), Edward Brennand (12)', surname: 'Worswick', freecenUrl: 'https://www.familysearch.org/ark:/61903/1:1:KD6Z-1ZR' },
       { year: 1881, series: 'RG 11/4171', collectionId: '2562194', status: 'Confirmed (FamilySearch)', hint: 'Folio 67: James Worswick (67, 628 acres, 2 labs), Mary (52), James W. Sagar (18), James Young (25)', surname: 'Worswick', freecenUrl: 'https://www.familysearch.org/ark:/61903/1:1:Q275-FJHL' },
       { year: 1891, series: 'RG 12/3387', collectionId: '1865747', status: 'Confirmed (FreeCEN)', hint: 'Gerna Dwel. 82 / Sch. 45: James Worswick (77), Mary (62), Sagar & servants', surname: 'Worswick', freecenUrl: 'https://www.freecen.org.uk/search_records/68a35aeeb18f7c677a44e420?dwel=82&page_number=0' },
-      { year: 1901, series: 'RG 13', collectionId: '1888129', status: 'Pending verification', hint: 'Search Arthur William Hartley (b. c. 1867, Rochdale) — at Gerna by 1905', surname: 'Hartley' },
-      { year: 1911, series: 'RG 14', collectionId: '1921547', status: 'Pending verification', hint: 'Includes exact room count! Search Arthur William Hartley in Downham', surname: 'Hartley' },
-      { year: 1921, series: 'RG 15', collectionId: '5000564', status: 'Pending verification', hint: 'Search Hartley in Downham to see if Arthur W. Hartley stayed into the 1920s', surname: 'Hartley' }
+      { year: 1901, series: 'RG 13 (Fol. 38)', collectionId: '1888129', status: 'Confirmed (FamilySearch)', hint: 'Sch. 14: Arthur W. Hartley (34, Farmer), Mother Esther (56), Aunt Rose E. Walkden (40), George Bleazard (17)', surname: 'Hartley', freecenUrl: 'https://www.familysearch.org/ark:/61903/1:1:X922-C62' },
+      { year: 1911, series: 'RG 14/24978', collectionId: '1921547', status: 'Confirmed (FamilySearch)', hint: 'Fol. 125 / Sch. 61: Arthur W. Hartley (44, Grazing Farmer), Mother Esther (66), Joseph Proctor (58), Horrace Simpson (13)', surname: 'Hartley', freecenUrl: 'https://www.familysearch.org/ark:/61903/1:1:X4MG-PYB' },
+      { year: 1921, series: 'RG 15', collectionId: '5000564', status: 'Pending verification', hint: 'Search Arthur W. Hartley in Downham to see if he stayed into the 1920s', surname: 'Hartley' }
     ];
 
     function fsCollectionUrl(collectionId) {
@@ -1264,15 +1264,31 @@
         sourceUrl: 'https://www.familysearch.org/en/search/full-text'
       },
       {
-        date: '1901–1921',
+        date: '1901',
         era: 'Edwardian',
+        confidence: 'confirmed',
+        title: '1901 Census — Arthur W. Hartley (34, Farmer) with Mother & Aunt',
+        body: 'RG 13, 31 March 1901, Downham St Leonards, Piece/Folio 38, Sch. 14, HH 5225603 (GBC/1901/0025111398; FamilySearch ARK X922-C62): Arthur W. Hartley (34, Single, Farmer, b. Rochdale — attached in tree to Arthur William Walkden 949V-L16), Mother Esther Hartley (56, b. Bamford, Lancs), Aunt Rose E. Walkden (40, b. Manchester), and Servant George Bleazard (17, b. Sawley, Yorks).',
+        sourceLabel: 'FamilySearch 1901 Record',
+        sourceUrl: 'https://www.familysearch.org/ark:/61903/1:1:X922-C62'
+      },
+      {
+        date: '1911',
+        era: 'Edwardian',
+        confidence: 'confirmed',
+        title: '1911 Census — Arthur W. Hartley (“Grazing Farmer”)',
+        body: 'RG14/24978/0125/1, Downham, ED 4, District 473, Folio 125, Sch. 61 (FamilySearch ARK X4MG-PYB): Arthur W. Hartley (44, Single, Grazing Farmer, b. Rochdale), Mother Esther Hartley (66, b. Rochdale), Labourer Joseph Proctor (58, b. Grindleton, Yorks), and Labourer Horrace Simpson (13, b. Grindleton, Yorks). Note: original Findmypast scan holds the exact room count.',
+        sourceLabel: 'FamilySearch 1911 Record',
+        sourceUrl: 'https://www.familysearch.org/ark:/61903/1:1:X4MG-PYB'
+      },
+      {
+        date: '1921',
+        era: 'Inter-War',
         confidence: 'lead',
-        title: '1901, 1911 (room counts!) & 1921 Censuses — Arthur W. Hartley',
-        body: 'Search Arthur William Hartley in Downham on FamilySearch to check his full household in 1901 (RG 13), exact room count in 1911 (RG 14), and whether he remained into 1921 (RG 15).',
-        sourceLabel: 'Search “Hartley” (1911)',
-        sourceUrl: fsSurnameUrl('1921547', 'Hartley'),
-        altLabel: 'Search “Hartley” (1901)',
-        altUrl: fsSurnameUrl('1888129', 'Hartley')
+        title: '1921 Census (RG 15) — Bridge to the Clement era',
+        body: 'Search Arthur W. Hartley in Downham on FamilySearch (Collection 5000564) to verify whether he remained at Gerna Farm into the 1920s, and use the 1939 Register to bridge to Richard & Margaret Clement’s arrival c. 1946–47.',
+        sourceLabel: 'Search “Hartley” (1921)',
+        sourceUrl: fsSurnameUrl('5000564', 'Hartley')
       },
       {
         date: '1945',
@@ -1458,6 +1474,18 @@
         url: 'https://www.freecen.org.uk/search_records/68a35aeeb18f7c677a44e420?dwel=82&page_number=0',
         confidence: 'confirmed',
         note: 'James Worswick (77), Mary (62), grandson James W. Sagar (28), Daniel Dawson (26), Janet Smith (17) + full ED 7 route.'
+      },
+      {
+        title: 'FamilySearch — 1901 Census, Downham (Folio 38, Sch. 14)',
+        url: 'https://www.familysearch.org/ark:/61903/1:1:X922-C62',
+        confidence: 'confirmed',
+        note: 'Arthur W. Hartley (34, Farmer), Esther Hartley (56, Mother), Rose E. Walkden (40, Aunt), George Bleazard (17, Servant). GBC/1901/0025111398.'
+      },
+      {
+        title: 'FamilySearch — 1911 Census, Downham (RG14/24978/0125/1)',
+        url: 'https://www.familysearch.org/ark:/61903/1:1:X4MG-PYB',
+        confidence: 'confirmed',
+        note: 'Arthur W. Hartley (44, Grazing Farmer), Esther Hartley (66, Mother), Joseph Proctor (58, Labourer), Horrace Simpson (13, Labourer).'
       },
       {
         title: 'Lancashire Voting Registers (1885–1910) — FamilySearch Full-Text Scans',
