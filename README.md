@@ -12,7 +12,7 @@ No occupant, date, room layout, or census entry is invented or guessed.
 
 ## Features
 - **Timeline of Occupants & Eras** — From medieval *Greenhow* / *Grenawe* (c. 1300–1306) and the 1558 Assheton acquisition, through the 1844 barn rebuilding and 1841–1921 census research slots, to the post-war Clement family (c. 1945–1982) and modern Aspinall family. Filterable by confidence level.
-- **Interactive Map (Leaflet)** — Centered on Gerna Farm (`53.8908, -2.3335`), plotting Gerna Hill reef knoll (`SD 7892 4349`), Downham Hall, St Leonard's Church, Clay House Farm (1839), Old Well Hall, Downham Mill, and Worsaw Hill — with direct links to side-by-side **National Library of Scotland (NLS)** historic Ordnance Survey maps (`Lancashire Sheet XLVII`).
+- **Interactive Map (Leaflet)** — Centered on Gerna Farm (`53.8869790, -2.3193420`), plotting Gerna Hill reef knoll (`SD 7892 4349`), Downham Hall, St Leonard's Church, Clay House Farm (1839), Old Well Hall, Downham Mill, and Worsaw Hill — with direct links to side-by-side **National Library of Scotland (NLS)** historic Ordnance Survey maps (`Lancashire Sheet XLVII`).
 - **Stories, Architecture & Etymology** — Narrative arc of the farmstead, *grēne + hōh/haugr* etymology, the tall 1844 barn, Downham's tithe-free status, and village lore.
 - **Sources & Evidence** — Full bibliography with clickable links, Lancashire Archives catalogue references (`DDHCL`, `DDX 28/341`), and pre-filled **FamilySearch** deep links for Downham, Lancashire censuses (1841–1921).
 - **Installable Offline PWA** — Material Design 3 light/dark theme with `manifest.webmanifest` and offline `sw.js`.

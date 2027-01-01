@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gerna-farm-v2';
+const CACHE_NAME = 'gerna-farm-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
