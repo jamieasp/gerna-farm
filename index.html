@@ -684,6 +684,44 @@
       font-weight: 600;
     }
 
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .gallery-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      color: var(--ink);
+      text-decoration: none !important;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-3);
+    }
+    .gallery-meta {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .gallery-meta strong { font-size: 0.88rem; color: var(--ink); line-height: 1.25; }
+    .gallery-meta span { font-size: 0.75rem; color: var(--ink-muted); line-height: 1.35; }
+
     @media (max-width: 720px) {
       .desktop-nav { display: none; }
       .mobile-nav { display: flex; }
@@ -910,31 +948,133 @@
           </div>
         </div>
 
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-confirmed">Confirmed · Weather &amp; Disasters</span>
+            <h2 style="margin-top:8px">The Great 1967 Downham Flood</h2>
+            <p>
+              In <strong>1967</strong> — the very same year Margaret Clement left Gerna for Clitheroe and died (May 1967) — heavy storms turned Downham’s usually tranquil brook into <em>“a ferocious torrent”</em> (<a href="https://www.lancashiretelegraph.co.uk/news/15846795.nostalgia-day-1967-pretty-downham-village-hit-floods/" target="_blank" rel="noopener">Lancashire Telegraph</a>). 18th- and 19th-century handloom cottages were deluged by rising water, leaving lanes thick with mud and villagers hauling sodden carpets out of their front doors.
+            </p>
+            <p style="margin-top:8px">
+              <strong>1899 Weather Note:</strong> Even the vicar’s farewell presentation (<em>Preston Chronicle</em>, June 1899) had to proceed without Mr. Assheton <em>“owing to the inclement weather.”</em>
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-confirmed">Confirmed · Folklore &amp; Ghosts</span>
+            <h2 style="margin-top:8px">Possession, Boggarts &amp; “The Grey Man”</h2>
+            <p>
+              <strong>1694 Demoniacal Possession:</strong> The <em>Victoria County History of Lancashire</em> notes <em>“a supposed case of demoniacal possession is reported in 1694”</em> in Downham parish — set beneath the brooding flank of <strong>Pendle Hill</strong>, shadow of the <strong>1612 Pendle Witches</strong> trials (ten locals hanged at Lancaster Castle).
+            </p>
+            <p>
+              <strong>The Grey Man &amp; Pudsay’s Leap:</strong> Over the hill at Skelhorn, Elizabethan landowner William Pudsay secretly mined silver for “Pudsay Shillings.” Legend said the mines were haunted by <em>“an apparition known as the Grey Man”</em> and goblin-like <em>boggarts</em> who would only speak to the mine owners — while fairies gifted Pudsay a magic silver bit so his horse could leap Rainsber Scar to escape excise officers (<em>History Group Newsletter No. 4</em>, Aug 2011).
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-confirmed">Confirmed · Anecdotes &amp; Farming Life</span>
+            <h2 style="margin-top:8px">Milk Trains, “Downham Diamonds” &amp; Fire</h2>
+            <p>
+              <strong>7:30 am Manchester Dairy Train:</strong> Before the 1932 Milk Marketing Board, Downham farmers lined up with horse and trap outside Clitheroe Station to load 20–30 gallons of raw milk in churns onto the 7:30 am train (<em>“Many farmers were not paid, the dairies saying the milk was sour or unclean — sometimes they were right!”</em>, <em>Newsletter No. 2</em>).
+            </p>
+            <p>
+              <strong>Downham Diamonds:</strong> <em>Clitheroe Advertiser &amp; Times</em> (10 Oct 1914) noted small quartz crystals found by digging in Downham soil, quoted in the old <em>Balade of Maryage</em>: <em>“When Downham stones with diamond rings... Then will my love and I be married.”</em>
+            </p>
+            <p>
+              <strong>The “Roasted Alive” Fire Engine:</strong> Neighbouring Twiston Mill bought Clitheroe’s old manual tub engine <em>Volunteer</em> in 1876 (which had previously run over Alderman Parkinson with both wheels!). When the mill burned down in 1882, the fire engine itself was <em>“roasted alive”</em> (<em>Newsletter No. 1</em>).
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-confirmed">Confirmed · Civil War, WWII &amp; Cinema</span>
+            <h2 style="margin-top:8px">Cromwell, Evacuees &amp; Film Sets</h2>
+            <p>
+              <strong>15 August 1648:</strong> Oliver Cromwell’s Parliamentarian army was quartered at Downham on its march to the <strong>Battle of Preston</strong> (VCH Lancashire Vol. 6).
+            </p>
+            <p>
+              <strong>1939 WWII Evacuee:</strong> Alan Whelan (age 9–10, from Clayton, Manchester) spent 14 months in Downham learning <em>“to tickle trout in the village brook”</em> and riding home-made brakeless <em>“bogies”</em> down the village hill (<em>Downham Village PDF</em>). Neighbouring Twiston did not even get <strong>electricity until 1956</strong>!
+            </p>
+            <p>
+              <strong>Cinema &amp; Ghost Drama:</strong> Classic 1961 film <strong><em>Whistle Down the Wind</em></strong> (Hayley Mills &amp; Alan Bates) was shot next door at <strong>Worsaw End Farm</strong> during Max &amp; Elsie Clement’s years at Gerna. Later came BBC’s <em>Born and Bred</em> (2001–03) and ghost chiller <a href="https://www.lancashiretelegraph.co.uk/news/10058265.ribble-valley-village-downham-stars-bbc-chiller/" target="_blank" rel="noopener"><em>The Secret of Crickley Hall</em> (2012)</a>, which renamed the Assheton Arms <em>“Barnaby’s Inn.”</em>
+            </p>
+          </div>
+        </div>
+
         <div class="card">
-          <h2>Publicly Licensed Context Imagery (Wikimedia Commons / Geograph)</h2>
+          <h2>Inside &amp; Outside the 1844 Barn (Pendle Heritage Centre, 2014)</h2>
           <p>
-            Verified CC-licensed photographs of Downham parish landmarks surrounding Gerna Farm. Click any card to view full resolution and license attribution on Wikimedia Commons.
+            Two original photographs taken during the <strong>Historic Farm Buildings Group</strong> visit (20 Sep 2014) show the tall coursed-stone gable with its pale dressed-stone doorways and circular <strong>owl-hole</strong>, plus the soaring interior framed by <strong>four sawn-timber queen-post roof trusses</strong>, dressed-stone piers, flagstone threshing floor, and a stone-lintelled doorway into the cattle shippon below the hayloft.
           </p>
-          <div class="nls-grid">
-            <a class="nls-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Downham_Village_-_geograph.org.uk_-_22337.jpg">
-              <strong>Downham Village</strong>
-              <span>Geograph 22337 · CC BY-SA</span>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+            <a class="btn-link btn-primary" target="_blank" rel="noopener" href="https://www.pendleheritage.co.uk/wp-content/uploads/2014/09/Gerna-Farm-Barn-1844-1.jpg">View 1844 Barn Exterior ↗</a>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.pendleheritage.co.uk/wp-content/uploads/2014/09/Gerna-Farm-Barn-1844-2.jpg">View 1844 Barn Interior ↗</a>
+            <a class="btn-link" target="_blank" rel="noopener" href="https://www.pendleheritage.co.uk/2014/09/20/historic-farm-buildings-group-lancashire-conference-saturday/">Conference Report ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Photo Gallery — Gerna Farm &amp; Downham (CC BY-SA 2.0)</h2>
+          <p>
+            Verified Creative Commons photographs mirrored on <strong>Wikimedia Commons</strong> from Geograph. Click any photo to open the full-resolution file and license page.
+          </p>
+          <div class="gallery-grid">
+            <a class="gallery-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Stone_house_at_Gerna_-_geograph.org.uk_-_5600266.jpg">
+              <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Stone_house_at_Gerna_-_geograph.org.uk_-_5600266.jpg/640px-Stone_house_at_Gerna_-_geograph.org.uk_-_5600266.jpg" alt="Stone house at Gerna Farm, Downham" />
+              <div class="gallery-meta">
+                <strong>Stone house at Gerna</strong>
+                <span>Raymond Knapman · 13 Nov 2017 · CC BY-SA 2.0</span>
+              </div>
             </a>
-            <a class="nls-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Parish_Church_of_St_Leonard,_Downham_-_geograph.org.uk_-_410968.jpg">
-              <strong>St Leonard's Church, Downham</strong>
-              <span>Geograph 410968 · Grade II* Listed</span>
+            <a class="gallery-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Farm_Buildings_at_Gerna_-_geograph.org.uk_-_1736817.jpg">
+              <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Farm_Buildings_at_Gerna_-_geograph.org.uk_-_1736817.jpg/640px-Farm_Buildings_at_Gerna_-_geograph.org.uk_-_1736817.jpg" alt="Farm buildings at Gerna, Downham" />
+              <div class="gallery-meta">
+                <strong>Farm Buildings at Gerna</strong>
+                <span>Chris Heaton · 2 Mar 2010 · CC BY-SA 2.0</span>
+              </div>
             </a>
-            <a class="nls-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Old_Well_Hall,_Downham_-_geograph.org.uk_-_908325.jpg">
-              <strong>Old Well Hall, Downham</strong>
-              <span>Geograph 908325 · Grade II* Listed</span>
+            <a class="gallery-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Footpath_to_Gerna_-_geograph.org.uk_-_1736826.jpg">
+              <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Footpath_to_Gerna_-_geograph.org.uk_-_1736826.jpg/640px-Footpath_to_Gerna_-_geograph.org.uk_-_1736826.jpg" alt="Footpath from Hookcliffe towards Gerna Farm" />
+              <div class="gallery-meta">
+                <strong>Footpath to Gerna</strong>
+                <span>Chris Heaton · 2 Mar 2010 · CC BY-SA 2.0</span>
+              </div>
             </a>
-            <a class="nls-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Downham_Mill_-_geograph.org.uk_-_778840.jpg">
-              <strong>Downham Mill</strong>
-              <span>Geograph 778840 · Listed Building 1072138</span>
+            <a class="gallery-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Track_to_Gerna_-_geograph.org.uk_-_506100.jpg">
+              <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Track_to_Gerna_-_geograph.org.uk_-_506100.jpg/640px-Track_to_Gerna_-_geograph.org.uk_-_506100.jpg" alt="Track to Gerna, Downham" />
+              <div class="gallery-meta">
+                <strong>Track to Gerna</strong>
+                <span>Andrew Tatlow · 23 Jul 2007 · CC BY-SA 2.0</span>
+              </div>
             </a>
-            <a class="nls-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Barn_in_Downham,_Lancashire.jpg">
-              <strong>Stone Barn in Downham</strong>
-              <span>Wikimedia Commons · CC BY-SA 4.0</span>
+            <a class="gallery-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Gerna_Hill_-_geograph.org.uk_-_101846.jpg">
+              <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Gerna_Hill_-_geograph.org.uk_-_101846.jpg/640px-Gerna_Hill_-_geograph.org.uk_-_101846.jpg" alt="Gerna Hill limestone reef knoll" />
+              <div class="gallery-meta">
+                <strong>Gerna Hill (Reef Knoll)</strong>
+                <span>Mike &amp; Kirsty Grundy · 4 Jan 2006 · CC BY-SA 2.0</span>
+              </div>
+            </a>
+            <a class="gallery-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:View_of_Pendle_Hill_from_St_Leonard%27s_Churchyard_-_geograph.org.uk_-_4467828.jpg">
+              <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/View_of_Pendle_Hill_from_St_Leonard%27s_Churchyard_-_geograph.org.uk_-_4467828.jpg/640px-View_of_Pendle_Hill_from_St_Leonard%27s_Churchyard_-_geograph.org.uk_-_4467828.jpg" alt="Pendle Hill from St Leonard's Churchyard" />
+              <div class="gallery-meta">
+                <strong>Pendle Hill from St Leonard’s</strong>
+                <span>David Dixon · 7 May 2015 · CC BY-SA 2.0</span>
+              </div>
+            </a>
+            <a class="gallery-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Downham_Beck_,_bridge_and_village_-_geograph.org.uk_-_1580577.jpg">
+              <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Downham_Beck_%2C_bridge_and_village_-_geograph.org.uk_-_1580577.jpg/640px-Downham_Beck_%2C_bridge_and_village_-_geograph.org.uk_-_1580577.jpg" alt="Downham Beck, bridge and cottages" />
+              <div class="gallery-meta">
+                <strong>Downham Beck &amp; Bridge</strong>
+                <span>Peter Barr · 7 Nov 2009 · CC BY-SA 2.0</span>
+              </div>
+            </a>
+            <a class="gallery-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:View_To_Worsaw_Hill_-_geograph.org.uk_-_3318538.jpg">
+              <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/View_To_Worsaw_Hill_-_geograph.org.uk_-_3318538.jpg/640px-View_To_Worsaw_Hill_-_geograph.org.uk_-_3318538.jpg" alt="Worsaw Hill limestone reef knoll" />
+              <div class="gallery-meta">
+                <strong>Worsaw Hill (Reef Knoll)</strong>
+                <span>Rude Health · 3 Feb 2013 · CC BY-SA 2.0</span>
+              </div>
             </a>
           </div>
         </div>
