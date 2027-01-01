@@ -18,11 +18,17 @@ No occupant, date, room layout, or census entry is invented or guessed.
 - **Installable Offline PWA** — Material Design 3 light/dark theme with `manifest.webmanifest` and offline `sw.js`.
 
 ## Current Highlight Findings
-- **Earliest medieval forms:** *Greenhow* (c. 1300, *Whalley Coucher*; 1305, *De Lacy Compoti*) and *Grenawe* (1306), deriving from Old English *grēne* ('green') + *hōh* ('mound/spur') or cognate Old Norse *haugr*.
+- **Earliest medieval forms:** *Greenhow* (c. 1300, *Whalley Coucher*; 1305, *De Lacy Compoti*), *Grenawe* (1306), and *Gernhaw* (1844 baptism register), deriving from Old English *grēne* ('green') + *hōh* ('mound/spur') or cognate Old Norse *haugr*.
 - **Estate history:** Held by the Assheton family since **1558**; reincorporated into the Honour of Clitheroe in **1945** (Ralph Assheton, later 1st Baron Clitheroe).
 - **Tithe status:** Samuel Lewis's *Topographical Dictionary of England* (1848) notes Downham chapelry was **"nearly all tithe-free"**.
 - **Barn date:** The Historic Farm Buildings Group Lancashire Conference (20 Sep 2014) recorded **"the incredibly tall Gerna Farm barn of 1844"**.
-- **20th–21st century occupants:** **Max & Elsie Clement** (family moved after WWII; ran Gerna for 25 years until c. 1982) and **Colin & Jennie Aspinall** (confirmed residents by August 2011).
+- **Verified occupancy chain (1844–present):**
+  - **1844–1849:** **James & Mary Hartley** (Gamekeeper) — St Leonard’s Downham baptisms (*Gernhaw / Gerna*, LDS Film `1278942`).
+  - **1861–1895:** **James & Mary Worswick** (Farmer; also qualified at **Cuerdale Hall** in 1894–95, another Assheton estate) — FreeCEN 1861 & 1891 + Lancashire Voting Registers 1885–87, 1889–91, 1894–95.
+  - **1905–1910+:** **Arthur William Hartley** (grandson of James Hartley, b. c. 1867 Rochdale) — Lancashire Voting Registers 1905 & 1910 + 1891 FreeCEN household at Lane Head.
+  - **c. 1946–1967:** **Richard & Margaret Clement (née Lawson)** — *Clitheroe Advertiser & Times*, 26 May 1967, p. 7 (moved from Thornley & Oakenclough; ~20 years at Gerna).
+  - **1960–c. 1982:** **Max & Elsie Clement** — *Downham Village Newsletter*, Aug 2011 (ran Gerna 25 years).
+  - **Confirmed by 2011:** **Colin & Jennie Aspinall** — *Downham Village Newsletter*, Aug 2011.
 
 ## Running Locally
 This is a zero-build static site. Serve the folder with any static HTTP server:

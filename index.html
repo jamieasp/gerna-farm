@@ -1077,9 +1077,9 @@
       { year: 1871, series: 'RG 10', collectionId: '1538354', status: 'Pending verification', hint: 'Search Worswick in Downham (likely still at Gerna between 1861 & 1891)', surname: 'Worswick' },
       { year: 1881, series: 'RG 11', collectionId: '2562194', status: 'Pending verification', hint: 'Search Worswick in Downham (likely still at Gerna between 1861 & 1891)', surname: 'Worswick' },
       { year: 1891, series: 'RG 12/3387', collectionId: '1865747', status: 'Confirmed (FreeCEN)', hint: 'Gerna Dwel. 82 / Sch. 45: James Worswick (77), Mary (62), Sagar & servants', surname: 'Worswick', freecenUrl: 'https://www.freecen.org.uk/search_records/68a35aeeb18f7c677a44e420?dwel=82&page_number=0' },
-      { year: 1901, series: 'RG 13', collectionId: '1888129', status: 'Pending verification', hint: 'Search Worswick in Downham or check 1905 Voting Register', surname: 'Worswick' },
-      { year: 1911, series: 'RG 14', collectionId: '1921547', status: 'Pending verification', hint: 'Includes room counts — best target for room-by-room layout', surname: 'Worswick' },
-      { year: 1921, series: 'RG 15', collectionId: '5000564', status: 'Pending verification', hint: 'Browse Collection 5000564 or search surname once confirmed from 1910 register', surname: 'Worswick' }
+      { year: 1901, series: 'RG 13', collectionId: '1888129', status: 'Pending verification', hint: 'Search Arthur William Hartley (b. c. 1867, Rochdale) — at Gerna by 1905', surname: 'Hartley' },
+      { year: 1911, series: 'RG 14', collectionId: '1921547', status: 'Pending verification', hint: 'Includes exact room count! Search Arthur William Hartley in Downham', surname: 'Hartley' },
+      { year: 1921, series: 'RG 15', collectionId: '5000564', status: 'Pending verification', hint: 'Search Hartley in Downham to see if Arthur W. Hartley stayed into the 1920s', surname: 'Hartley' }
     ];
 
     function fsCollectionUrl(collectionId) {
@@ -1221,33 +1221,51 @@
         sourceUrl: 'https://www.british-history.ac.uk/vch/lancs/vol6/pp552-558'
       },
       {
-        date: '1885–1910',
-        era: 'Late Victorian / Edwardian',
-        confidence: 'lead',
-        title: 'Five Lancashire Voting Registers naming “Gerna Downham”',
-        body: 'FamilySearch Full-Text Search uncovered 5 original scanned electoral registers listing Gerna / Gerna Farm: Clitheroe (1885–1887, 1905) and Chorley (1889–1891, 1894–1895, 1910). Awaiting screenshots of the highlighted rows to confirm tenant names across the full 25-year span.',
-        sourceLabel: 'Open Census & Lead Table',
-        actionTab: 'sources'
+        date: '1885–1891',
+        era: 'Late Victorian',
+        confidence: 'confirmed',
+        title: 'Voting Registers — James Worswick at “Gerna farm”',
+        body: 'Clitheroe Division (Chatburn Polling District, Downham) electoral registers list James Worswick, Abode “Gerna Downham near Clitheroe”, Qualification “Land and tenement”, Property “Gerna farm”: 1885–1887 (Occupiers List E 10, No. E 177) and 1889–1891 (Division One E 15, No. E 231).',
+        sourceLabel: 'FamilySearch Full-Text (Scans)',
+        sourceUrl: 'https://www.familysearch.org/en/search/full-text'
       },
       {
         date: '1891',
         era: 'Victorian',
         confidence: 'confirmed',
         title: '1891 Census — James & Mary Worswick (age 77 & 62) at Gerna',
-        body: 'RG12/3387, ED 7, Folio 60, p. 7, Dwelling 82, Sch. 45 (“Gerna”): James Worswick (77, Farmer / Employer, b. Downham), wife Mary (62, b. Downham), grandson James W. Sagar (28, Farm Servant, b. Downham), Daniel Dawson (26, Farm Servant, b. Rusland), and Janet Smith (17, General Servant Domestic, b. Ellel). Route: Lane Head (James Hartley, 80!) → Worsaw End (uninhabited) → Gerna → Clayhouse.',
+        body: 'RG12/3387, ED 7, Folio 60, p. 7, Dwelling 82, Sch. 45 (“Gerna”): James Worswick (77, Farmer / Employer, b. Downham), wife Mary (62, b. Downham), grandson James W. Sagar (28, Farm Servant, b. Downham), Daniel Dawson (26, Farm Servant, b. Rusland), and Janet Smith (17, General Servant Domestic, b. Ellel). Route: Lane Head (James Hartley, 80, with grandson Arthur W. Hartley, 24!) → Worsaw End (uninhabited) → Gerna → Clayhouse.',
         sourceLabel: 'FreeCEN 1891 Record',
         sourceUrl: 'https://www.freecen.org.uk/search_records/68a35aeeb18f7c677a44e420?dwel=82&page_number=0'
+      },
+      {
+        date: '1894–1895',
+        era: 'Late Victorian',
+        confidence: 'confirmed',
+        title: 'James Worswick still at Gerna — plus Cuerdale Hall!',
+        body: 'Darwen Division (Walton le Dale, St Leonards Ward, Cuerdale, X 28, No. X 561) Voting Register 1894–1895 lists James Worswick, Abode “Gerna Downham near Clitheroe”, Qualification “Land and tenement”, Qualifying Property “Cuerdale Hall” — remarkably, Cuerdale Hall was also an Assheton family estate, helping explain the scale of his farming tenancy.',
+        sourceLabel: 'FamilySearch Full-Text (Scans)',
+        sourceUrl: 'https://www.familysearch.org/en/search/full-text'
+      },
+      {
+        date: '1905–1910',
+        era: 'Edwardian',
+        confidence: 'confirmed',
+        title: 'The Hartleys return — Arthur William Hartley at Gerna Farm',
+        body: 'Clitheroe Division (Chatburn Polling District, Downham) Voting Registers list Arthur William Hartley, Abode “Gerna Downham near Clitheroe”, Qualification “Land and tenement”, Qualifying Property “Gerna farm” / “Gerna Farm”: 1905 (E 15, No. E 214) and 1910 (E 17, No. E 235). He was the grandson of James Hartley (1844–1849 gamekeeper at Gerna), recorded living with him at Lane Head in 1891 (age 24, Farmer, b. Rochdale)!',
+        sourceLabel: 'FamilySearch Full-Text (Scans)',
+        sourceUrl: 'https://www.familysearch.org/en/search/full-text'
       },
       {
         date: '1901–1921',
         era: 'Edwardian',
         confidence: 'lead',
-        title: 'Early 20th-century censuses (1901, 1911 & 1921)',
-        body: 'Occupants for 1901 (RG 13), 1911 (RG 14 — includes room counts!), and 1921 (RG 15) await verification. Use the 1905/1910 Voting Registers or search Worswick/Sagar in Sources & Leads.',
-        sourceLabel: 'Search “Worswick” (1901)',
-        sourceUrl: fsSurnameUrl('1888129', 'Worswick'),
-        altLabel: 'Open 1911 Collection',
-        altUrl: fsCollectionUrl('1921547')
+        title: '1901, 1911 (room counts!) & 1921 Censuses — Arthur W. Hartley',
+        body: 'Search Arthur William Hartley in Downham on FamilySearch to check his full household in 1901 (RG 13), exact room count in 1911 (RG 14), and whether he remained into 1921 (RG 15).',
+        sourceLabel: 'Search “Hartley” (1911)',
+        sourceUrl: fsSurnameUrl('1921547', 'Hartley'),
+        altLabel: 'Search “Hartley” (1901)',
+        altUrl: fsSurnameUrl('1888129', 'Hartley')
       },
       {
         date: '1945',
@@ -1421,6 +1439,12 @@
         url: 'https://www.freecen.org.uk/search_records/68a35aeeb18f7c677a44e420?dwel=82&page_number=0',
         confidence: 'confirmed',
         note: 'James Worswick (77), Mary (62), grandson James W. Sagar (28), Daniel Dawson (26), Janet Smith (17) + full ED 7 route.'
+      },
+      {
+        title: 'Lancashire Voting Registers (1885–1910) — FamilySearch Full-Text Scans',
+        url: 'https://www.familysearch.org/en/search/full-text',
+        confidence: 'confirmed',
+        note: '1885–87 (E 10, E 177) & 1889–91 (E 15, E 231): James Worswick, Gerna farm. 1894–95 Cuerdale (X 28, X 561): James Worswick, abode Gerna Downham, property Cuerdale Hall. 1905 (E 15, E 214) & 1910 (E 17, E 235): Arthur William Hartley, Gerna Farm.'
       },
       {
         title: 'Elizabeth Wrigley, A Walk Round Downham (PDF)',
