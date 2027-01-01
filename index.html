@@ -1074,8 +1074,8 @@
       { year: 1841, series: 'HO 107', collectionId: '1493745', status: 'Pending verification', hint: 'Try James Hartley (Gamekeeper) or Worswick in Downham', surname: 'Hartley' },
       { year: 1851, series: 'HO 107/2256', collectionId: '2563939', status: 'Piece confirmed', hint: 'Downham sits in Piece 2256 (Folios ~85–100); try Worswick or Hartley', surname: 'Worswick' },
       { year: 1861, series: 'RG 9/3086', collectionId: '1493747', status: 'Confirmed (FreeCEN)', hint: 'Gerna Sch. 60: James Worswick (47), Mary (32), Mary Ann (21), Margaret (12)', surname: 'Worswick', freecenUrl: 'https://www.freecen.org.uk/search_records/59036df6e9379091b1c00b22?dwel=59036df1e9379091b1bff57b&page_number=0' },
-      { year: 1871, series: 'RG 10', collectionId: '1538354', status: 'Pending verification', hint: 'Search Worswick in Downham (likely still at Gerna between 1861 & 1891)', surname: 'Worswick' },
-      { year: 1881, series: 'RG 11', collectionId: '2562194', status: 'Pending verification', hint: 'Search Worswick in Downham (likely still at Gerna between 1861 & 1891)', surname: 'Worswick' },
+      { year: 1871, series: 'RG 10', collectionId: '1538354', status: 'Pending verification', hint: 'Open Mary Bulcock (LJRH-BVM) → Similar Records → 1871 Census for James & Mary Worswick!', surname: 'Worswick' },
+      { year: 1881, series: 'RG 11/4171', collectionId: '2562194', status: 'Confirmed (FamilySearch)', hint: 'Folio 67: James Worswick (67, 628 acres, 2 labs), Mary (52), James W. Sagar (18), James Young (25)', surname: 'Worswick', freecenUrl: 'https://www.familysearch.org/ark:/61903/1:1:Q275-FJHL' },
       { year: 1891, series: 'RG 12/3387', collectionId: '1865747', status: 'Confirmed (FreeCEN)', hint: 'Gerna Dwel. 82 / Sch. 45: James Worswick (77), Mary (62), Sagar & servants', surname: 'Worswick', freecenUrl: 'https://www.freecen.org.uk/search_records/68a35aeeb18f7c677a44e420?dwel=82&page_number=0' },
       { year: 1901, series: 'RG 13', collectionId: '1888129', status: 'Pending verification', hint: 'Search Arthur William Hartley (b. c. 1867, Rochdale) — at Gerna by 1905', surname: 'Hartley' },
       { year: 1911, series: 'RG 14', collectionId: '1921547', status: 'Pending verification', hint: 'Includes exact room count! Search Arthur William Hartley in Downham', surname: 'Hartley' },
@@ -1196,20 +1196,27 @@
         era: 'Victorian',
         confidence: 'confirmed',
         title: '1861 Census — James & Mary Worswick farming Gerna',
-        body: 'RG9/3086, ED 7, Folio 69, p. 10, Sch. 60 (“Gerna”): James Worswick (47, “Farmer Of 551 Acres Empl 3 Men” — verbatim FreeCEN transcript; verify acreage on original scan, b. Downham), wife Mary (32, b. Downham), daughters Mary Ann (21) and Margaret (12). Enumerator route: Hoocliff → Gerna → Lane Head → Hollin Row (James Hartley now 10 schedules later at Lane Side).',
+        body: 'RG9/3086, ED 7, Folio 69, p. 10, Sch. 60 (“Gerna”): James Worswick (47, “Farmer Of 551 Acres Empl 3 Men”, b. Downham — matches his massive 1881 acreage of 628 acres!), wife Mary (32, b. Downham), daughters Mary Ann (21) and Margaret (12). Enumerator route: Hoocliff → Gerna → Lane Head → Hollin Row (James Hartley now 10 schedules later at Lane Side).',
         sourceLabel: 'FreeCEN 1861 Record',
         sourceUrl: 'https://www.freecen.org.uk/search_records/59036df6e9379091b1c00b22?dwel=59036df1e9379091b1bff57b&page_number=0'
       },
       {
-        date: '1871–1881',
+        date: '1871',
         era: 'Victorian',
         confidence: 'lead',
-        title: '1871 & 1881 Censuses — Likely Worswick continuation',
-        body: 'James & Mary Worswick appear at Gerna in both 1861 and 1891, making continuous residence across 1871–1881 very likely. Check FamilySearch with surname Worswick to verify household members, servants, and exact acreage.',
+        title: '1871 Census — Pending extract (Mary Worswick attached in tree)',
+        body: 'James & Mary Worswick are confirmed in 1861, 1881, and 1891, and FamilySearch shows an 1871 census attached to Mary (née Bulcock, LJRH-BVM). Open that record to confirm the exact 1871 household and acreage.',
         sourceLabel: 'Search “Worswick” (1871)',
-        sourceUrl: fsSurnameUrl('1538354', 'Worswick'),
-        altLabel: 'Search “Worswick” (1881)',
-        altUrl: fsSurnameUrl('2562194', 'Worswick')
+        sourceUrl: fsSurnameUrl('1538354', 'Worswick')
+      },
+      {
+        date: '1881',
+        era: 'Victorian',
+        confidence: 'confirmed',
+        title: '1881 Census — James Worswick (“628 Acres Employing 2 Labs”)',
+        body: 'RG11/4171, Folio 67 (GBC/1881/0019308029 & 8030), Downham: James Worswick (67, “Farmer Of 628 Acres Employing 2 Labs”, b. Downham), wife Mary (52, b. Downham; FamilySearch tree LJRH-BVM identifies her as Mary Bulcock, 1828–1891), James W. Sagar (18, b. Downham — grandson living with them again in 1891), and James Young (25, b. Barrow, Lancs).',
+        sourceLabel: 'FamilySearch 1881 Record',
+        sourceUrl: 'https://www.familysearch.org/ark:/61903/1:1:Q275-FJHL'
       },
       {
         date: '1873',
@@ -1433,6 +1440,12 @@
         url: 'https://www.freecen.org.uk/search_records/59036df6e9379091b1c00b22?dwel=59036df1e9379091b1bff57b&page_number=0',
         confidence: 'confirmed',
         note: 'James Worswick (47), Mary (32), Mary Ann (21), Margaret (12) + full Downham ED 7 enumerator route.'
+      },
+      {
+        title: 'FamilySearch — 1881 Census, Downham (RG11/4171, Folio 67)',
+        url: 'https://www.familysearch.org/ark:/61903/1:1:Q275-FJHL',
+        confidence: 'confirmed',
+        note: 'James Worswick (67, Farmer of 628 Acres Employing 2 Labs), Mary (52), James W. Sagar (18), James Young (25). GBC/1881/0019308029–8030.'
       },
       {
         title: 'FreeCEN — 1891 Census, Gerna (RG12/3387, Folio 60, p. 7, Sch. 45)',
