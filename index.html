@@ -1072,7 +1072,7 @@
 
     const CENSUS_LINKS = [
       { year: 1841, series: 'HO 107', collectionId: '1493745', status: 'Pending verification', hint: 'Try James Hartley (Gamekeeper) or Worswick in Downham', surname: 'Hartley' },
-      { year: 1851, series: 'HO 107/2256', collectionId: '2563939', status: 'Piece confirmed', hint: 'Downham sits in Piece 2256 (Folios ~85–100); try Worswick or Hartley', surname: 'Worswick' },
+      { year: 1851, series: 'HO 107/2256', collectionId: '2563939', status: 'Confirmed (FamilySearch)', hint: 'Fol. 89 / HH 501596: James Hartley (39, Game Keeper Farmer), Mary & 7 children (incl. 4 born/bapt. at Gerna 1844–49)', surname: 'Hartley', freecenUrl: 'https://www.familysearch.org/ark:/61903/1:1:SGR1-691' },
       { year: 1861, series: 'RG 9/3086', collectionId: '1493747', status: 'Confirmed (FreeCEN)', hint: 'Gerna Sch. 60: James Worswick (47), Mary (32), Mary Ann (21), Margaret (12)', surname: 'Worswick', freecenUrl: 'https://www.freecen.org.uk/search_records/59036df6e9379091b1c00b22?dwel=59036df1e9379091b1bff57b&page_number=0' },
       { year: 1871, series: 'RG 10 (ED 7)', collectionId: '1538354', status: 'Confirmed (FamilySearch)', hint: 'HH 56: James Worswick (57, Farmer), Mary (42), Thomas Thornber (18), Edward Brennand (12)', surname: 'Worswick', freecenUrl: 'https://www.familysearch.org/ark:/61903/1:1:KD6Z-1ZR' },
       { year: 1881, series: 'RG 11/4171', collectionId: '2562194', status: 'Confirmed (FamilySearch)', hint: 'Folio 67: James Worswick (67, 628 acres, 2 labs), Mary (52), James W. Sagar (18), James Young (25)', surname: 'Worswick', freecenUrl: 'https://www.familysearch.org/ark:/61903/1:1:Q275-FJHL' },
@@ -1183,13 +1183,11 @@
       {
         date: '1851',
         era: 'Victorian',
-        confidence: 'lead',
-        title: '1851 Census (HO 107/2256) — Hartley or Worswick?',
-        body: 'Downham sits in Piece 2256 (Folios ~85–100). Not on FreeCEN yet. Search both Hartley (at Gerna in Dec 1849) and Worswick (at Gerna by 1861) on FamilySearch to pinpoint the handover year.',
-        sourceLabel: 'Search “Worswick” (1851)',
-        sourceUrl: fsSurnameUrl('2563939', 'Worswick'),
-        altLabel: 'Search “Hartley” (1851)',
-        altUrl: fsSurnameUrl('2563939', 'Hartley')
+        confidence: 'confirmed',
+        title: '1851 Census — James Hartley (“Game Keeper Farmer”) & 7 children',
+        body: 'HO 107/2256, Folio 89, HH 501596 (GBC/1851/0002577399 & 7405; FamilySearch ARK SGR1-691): James Hartley (39, Married, “Game Keeper Farmer”, b. Downham), wife Mary, and children Jane (12), William (11), Ann (8), James (6), Thomas (5, Scholar), Mary (3), and Alice (1) — the youngest four baptized at “Gernhaw / Gerna” (1844–Dec 1849). Likely still at Gerna in March 1851 (verify exact house name on the original Folio 89 scan — only 1 folio from Springs Farm at Folio 90).',
+        sourceLabel: 'FamilySearch 1851 Record',
+        sourceUrl: 'https://www.familysearch.org/ark:/61903/1:1:SGR1-691'
       },
       {
         date: '1861',
@@ -1452,6 +1450,12 @@
         url: 'https://www.lan-opc.org.uk/Downham/stleonard/baptisms_1839-1864.html',
         confidence: 'confirmed',
         note: 'Four baptisms of children of James & Mary Hartley (Gamekeeper), abode “Gernhaw Downham” (1844) / “Gerna” (1846, 1848, 1849). LDS Film 1278942.'
+      },
+      {
+        title: 'FamilySearch — 1851 Census, Downham (HO 107/2256, Folio 89)',
+        url: 'https://www.familysearch.org/ark:/61903/1:1:SGR1-691',
+        confidence: 'confirmed',
+        note: 'James Hartley (39, Game Keeper Farmer), Mary & 7 children (Jane 12, William 11, Ann 8, James 6, Thomas 5, Mary 3, Alice 1). HH 501596, GBC/1851/0002577399–7405.'
       },
       {
         title: 'FreeCEN — 1861 Census, Gerna (RG9/3086, Folio 69, p. 10, Sch. 60)',
