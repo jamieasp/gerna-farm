@@ -851,7 +851,8 @@
               <span class="variant-pill">Greenhow (c. 1300)</span>
               <span class="variant-pill">Greenhow (1305)</span>
               <span class="variant-pill">Grenawe (1306)</span>
-              <span class="variant-pill">Gerna (modern)</span>
+              <span class="variant-pill">Gernhaw (1844)</span>
+              <span class="variant-pill">Gerna (1846–modern)</span>
             </div>
             <p>
               <strong>1305</strong> (<em>De Lacy Compoti</em>, Chetham Soc., p. 107): <em>"10d. for the pasture of Greenhow, &amp;c."</em><br />
@@ -1070,15 +1071,15 @@
     const GERNA_COORDS = [53.8908, -2.3335];
 
     const CENSUS_LINKS = [
-      { year: 1841, series: 'HO 107', collectionId: '1493745', status: 'Pending verification', hint: 'Browse Collection 1493745 (try surnames e.g. Parker, Assheton)' },
-      { year: 1851, series: 'HO 107/2256', collectionId: '2563939', status: 'Piece confirmed', hint: 'Downham sits in Piece 2256 (e.g. Folio 90, p. 6 = Springs Farm)' },
-      { year: 1861, series: 'RG 9/3086',   collectionId: '1493747', status: 'Piece confirmed', hint: 'Downham sits in Piece 3086 (e.g. Folio 70, p. 11 = Springs Farm)' },
-      { year: 1871, series: 'RG 10',  collectionId: '1538354', status: 'Pending verification', hint: 'Browse Collection 1538354 or search with a surname' },
-      { year: 1881, series: 'RG 11',  collectionId: '2562194', status: 'Pending verification', hint: 'Browse Collection 2562194 or search with a surname' },
-      { year: 1891, series: 'RG 12',  collectionId: '1865747', status: 'Pending verification', hint: 'Browse Collection 1865747 or search with a surname' },
-      { year: 1901, series: 'RG 13',  collectionId: '1888129', status: 'Pending verification', hint: 'Browse Collection 1888129 or search with a surname' },
-      { year: 1911, series: 'RG 14',  collectionId: '1921547', status: 'Pending verification', hint: 'Includes room counts — best target for room-by-room layout' },
-      { year: 1921, series: 'RG 15',  collectionId: '5000564', status: 'Pending verification', hint: 'Browse Collection 5000564 or search with a surname' }
+      { year: 1841, series: 'HO 107', collectionId: '1493745', status: 'Pending verification', hint: 'Try James Hartley (Gamekeeper) or Worswick in Downham', surname: 'Hartley' },
+      { year: 1851, series: 'HO 107/2256', collectionId: '2563939', status: 'Piece confirmed', hint: 'Downham sits in Piece 2256 (Folios ~85–100); try Worswick or Hartley', surname: 'Worswick' },
+      { year: 1861, series: 'RG 9/3086', collectionId: '1493747', status: 'Confirmed (FreeCEN)', hint: 'Gerna Sch. 60: James Worswick (47), Mary (32), Mary Ann (21), Margaret (12)', surname: 'Worswick', freecenUrl: 'https://www.freecen.org.uk/search_records/59036df6e9379091b1c00b22?dwel=59036df1e9379091b1bff57b&page_number=0' },
+      { year: 1871, series: 'RG 10', collectionId: '1538354', status: 'Pending verification', hint: 'Search Worswick in Downham (likely still at Gerna between 1861 & 1891)', surname: 'Worswick' },
+      { year: 1881, series: 'RG 11', collectionId: '2562194', status: 'Pending verification', hint: 'Search Worswick in Downham (likely still at Gerna between 1861 & 1891)', surname: 'Worswick' },
+      { year: 1891, series: 'RG 12/3387', collectionId: '1865747', status: 'Confirmed (FreeCEN)', hint: 'Gerna Dwel. 82 / Sch. 45: James Worswick (77), Mary (62), Sagar & servants', surname: 'Worswick', freecenUrl: 'https://www.freecen.org.uk/search_records/68a35aeeb18f7c677a44e420?dwel=82&page_number=0' },
+      { year: 1901, series: 'RG 13', collectionId: '1888129', status: 'Pending verification', hint: 'Search Worswick in Downham or check 1905 Voting Register', surname: 'Worswick' },
+      { year: 1911, series: 'RG 14', collectionId: '1921547', status: 'Pending verification', hint: 'Includes room counts — best target for room-by-room layout', surname: 'Worswick' },
+      { year: 1921, series: 'RG 15', collectionId: '5000564', status: 'Pending verification', hint: 'Browse Collection 5000564 or search surname once confirmed from 1910 register', surname: 'Worswick' }
     ];
 
     function fsCollectionUrl(collectionId) {
@@ -1144,11 +1145,11 @@
         era: 'Victorian',
         confidence: 'lead',
         title: '1841 Census — Occupant awaiting verification',
-        body: 'No verified FreeCEN extract for Gerna Farm yet. Open the 1841 FamilySearch collection page (HO 107) to browse Downham township or search by surname — FamilySearch requires a surname (or browsing images) rather than a bare address keyword.',
-        sourceLabel: 'Open 1841 Collection',
-        sourceUrl: fsCollectionUrl('1493745'),
-        altLabel: 'Try “Parker” in Downham',
-        altUrl: fsSurnameUrl('1493745', 'Parker')
+        body: 'Not yet indexed on FreeCEN. Open the 1841 FamilySearch collection (HO 107) and search Hartley (gamekeeper at Gerna by Nov 1844) or Worswick in Downham.',
+        sourceLabel: 'Search “Hartley” (1841)',
+        sourceUrl: fsSurnameUrl('1493745', 'Hartley'),
+        altLabel: 'Open 1841 Collection',
+        altUrl: fsCollectionUrl('1493745')
       },
       {
         date: '1844',
@@ -1158,6 +1159,15 @@
         body: 'The Historic Farm Buildings Group Lancashire Conference (20 Sep 2014) visited the Downham Hall estate and highlighted “the incredibly tall Gerna Farm barn of 1844,” built during a wave of estate farm rebuilding under the Asshetons.',
         sourceLabel: 'Pendle Heritage Centre (2014)',
         sourceUrl: 'https://www.pendleheritage.co.uk/2014/09/20/historic-farm-buildings-group-lancashire-conference-saturday/'
+      },
+      {
+        date: '1844–1849',
+        era: 'Victorian',
+        confidence: 'confirmed',
+        title: 'James & Mary Hartley (Gamekeeper) at “Gernhaw” / Gerna',
+        body: 'St Leonard’s Downham baptisms (LDS Film 1278942) record four children of James Hartley & Mary, Gamekeeper: James (24 Nov 1844, abode “Gernhaw Downham”, p. 148 #1183), Thomas (26 Apr 1846, “Gerna”, #1206), Mary (13 Feb 1848, “Gerna Downham”, #1240), and Alice (23 Dec 1849, “Gerna”, #1270). By 1861 James (48, Gamekeeper & Farmer 20 acres) had moved down the lane to Lane Side.',
+        sourceLabel: 'Lancashire OPC (1839–1864)',
+        sourceUrl: 'https://www.lan-opc.org.uk/Downham/stleonard/baptisms_1839-1864.html'
       },
       {
         date: '1844–1848',
@@ -1171,13 +1181,35 @@
         altUrl: 'https://www.british-history.ac.uk/topographical-dict/england/pp84-88'
       },
       {
-        date: '1851–1891',
+        date: '1851',
         era: 'Victorian',
         confidence: 'lead',
-        title: 'Mid- to late-Victorian censuses (1851–1891)',
-        body: 'Downham sits in HO 107/2256 (1851) and RG 9/3086 (1861) — exact pieces confirmed via neighbouring Springs Farm, Downham. Browse the collection pages or enter a surname in the Sources & Leads tab to walk the enumerator route to Gerna.',
-        sourceLabel: 'Open Census Links Table',
-        actionTab: 'sources'
+        title: '1851 Census (HO 107/2256) — Hartley or Worswick?',
+        body: 'Downham sits in Piece 2256 (Folios ~85–100). Not on FreeCEN yet. Search both Hartley (at Gerna in Dec 1849) and Worswick (at Gerna by 1861) on FamilySearch to pinpoint the handover year.',
+        sourceLabel: 'Search “Worswick” (1851)',
+        sourceUrl: fsSurnameUrl('2563939', 'Worswick'),
+        altLabel: 'Search “Hartley” (1851)',
+        altUrl: fsSurnameUrl('2563939', 'Hartley')
+      },
+      {
+        date: '1861',
+        era: 'Victorian',
+        confidence: 'confirmed',
+        title: '1861 Census — James & Mary Worswick farming Gerna',
+        body: 'RG9/3086, ED 7, Folio 69, p. 10, Sch. 60 (“Gerna”): James Worswick (47, “Farmer Of 551 Acres Empl 3 Men” — verbatim FreeCEN transcript; verify acreage on original scan, b. Downham), wife Mary (32, b. Downham), daughters Mary Ann (21) and Margaret (12). Enumerator route: Hoocliff → Gerna → Lane Head → Hollin Row (James Hartley now 10 schedules later at Lane Side).',
+        sourceLabel: 'FreeCEN 1861 Record',
+        sourceUrl: 'https://www.freecen.org.uk/search_records/59036df6e9379091b1c00b22?dwel=59036df1e9379091b1bff57b&page_number=0'
+      },
+      {
+        date: '1871–1881',
+        era: 'Victorian',
+        confidence: 'lead',
+        title: '1871 & 1881 Censuses — Likely Worswick continuation',
+        body: 'James & Mary Worswick appear at Gerna in both 1861 and 1891, making continuous residence across 1871–1881 very likely. Check FamilySearch with surname Worswick to verify household members, servants, and exact acreage.',
+        sourceLabel: 'Search “Worswick” (1871)',
+        sourceUrl: fsSurnameUrl('1538354', 'Worswick'),
+        altLabel: 'Search “Worswick” (1881)',
+        altUrl: fsSurnameUrl('2562194', 'Worswick')
       },
       {
         date: '1873',
@@ -1189,15 +1221,33 @@
         sourceUrl: 'https://www.british-history.ac.uk/vch/lancs/vol6/pp552-558'
       },
       {
+        date: '1885–1910',
+        era: 'Late Victorian / Edwardian',
+        confidence: 'lead',
+        title: 'Five Lancashire Voting Registers naming “Gerna Downham”',
+        body: 'FamilySearch Full-Text Search uncovered 5 original scanned electoral registers listing Gerna / Gerna Farm: Clitheroe (1885–1887, 1905) and Chorley (1889–1891, 1894–1895, 1910). Awaiting screenshots of the highlighted rows to confirm tenant names across the full 25-year span.',
+        sourceLabel: 'Open Census & Lead Table',
+        actionTab: 'sources'
+      },
+      {
+        date: '1891',
+        era: 'Victorian',
+        confidence: 'confirmed',
+        title: '1891 Census — James & Mary Worswick (age 77 & 62) at Gerna',
+        body: 'RG12/3387, ED 7, Folio 60, p. 7, Dwelling 82, Sch. 45 (“Gerna”): James Worswick (77, Farmer / Employer, b. Downham), wife Mary (62, b. Downham), grandson James W. Sagar (28, Farm Servant, b. Downham), Daniel Dawson (26, Farm Servant, b. Rusland), and Janet Smith (17, General Servant Domestic, b. Ellel). Route: Lane Head (James Hartley, 80!) → Worsaw End (uninhabited) → Gerna → Clayhouse.',
+        sourceLabel: 'FreeCEN 1891 Record',
+        sourceUrl: 'https://www.freecen.org.uk/search_records/68a35aeeb18f7c677a44e420?dwel=82&page_number=0'
+      },
+      {
         date: '1901–1921',
         era: 'Edwardian',
         confidence: 'lead',
         title: 'Early 20th-century censuses (1901, 1911 & 1921)',
-        body: 'Occupants for 1901 (RG 13), 1911 (RG 14 — includes room counts!), and 1921 (RG 15) await verification. Use the collection pages in Sources & Leads.',
-        sourceLabel: 'Open 1911 Collection',
-        sourceUrl: fsCollectionUrl('1921547'),
-        altLabel: 'Open 1921 Collection',
-        altUrl: fsCollectionUrl('5000564')
+        body: 'Occupants for 1901 (RG 13), 1911 (RG 14 — includes room counts!), and 1921 (RG 15) await verification. Use the 1905/1910 Voting Registers or search Worswick/Sagar in Sources & Leads.',
+        sourceLabel: 'Search “Worswick” (1901)',
+        sourceUrl: fsSurnameUrl('1888129', 'Worswick'),
+        altLabel: 'Open 1911 Collection',
+        altUrl: fsCollectionUrl('1921547')
       },
       {
         date: '1945',
@@ -1353,6 +1403,24 @@
         url: 'https://content.yudu.com/web/449tp/0A44css/26-05-1967/html/7.html',
         confidence: 'confirmed',
         note: 'Confirms Margaret Clement (née Lawson) lived at Gerna Farm for ~20 years (from Thornley & Oakenclough), died 23 May 1967 at 24 Balmoral Ave Clitheroe, buried St Leonard’s Downham; husband Richard Clement, children Derek, Max & Susan.'
+      },
+      {
+        title: 'Lancashire OPC — St Leonard’s Downham Baptisms (1839–1864)',
+        url: 'https://www.lan-opc.org.uk/Downham/stleonard/baptisms_1839-1864.html',
+        confidence: 'confirmed',
+        note: 'Four baptisms of children of James & Mary Hartley (Gamekeeper), abode “Gernhaw Downham” (1844) / “Gerna” (1846, 1848, 1849). LDS Film 1278942.'
+      },
+      {
+        title: 'FreeCEN — 1861 Census, Gerna (RG9/3086, Folio 69, p. 10, Sch. 60)',
+        url: 'https://www.freecen.org.uk/search_records/59036df6e9379091b1c00b22?dwel=59036df1e9379091b1bff57b&page_number=0',
+        confidence: 'confirmed',
+        note: 'James Worswick (47), Mary (32), Mary Ann (21), Margaret (12) + full Downham ED 7 enumerator route.'
+      },
+      {
+        title: 'FreeCEN — 1891 Census, Gerna (RG12/3387, Folio 60, p. 7, Sch. 45)',
+        url: 'https://www.freecen.org.uk/search_records/68a35aeeb18f7c677a44e420?dwel=82&page_number=0',
+        confidence: 'confirmed',
+        note: 'James Worswick (77), Mary (62), grandson James W. Sagar (28), Daniel Dawson (26), Janet Smith (17) + full ED 7 route.'
       },
       {
         title: 'Elizabeth Wrigley, A Walk Round Downham (PDF)',
@@ -1573,11 +1641,11 @@
         <tr>
           <td><strong>${c.year}</strong></td>
           <td><code>${c.series}</code></td>
-          <td><span class="badge ${c.status === 'Piece confirmed' ? 'badge-confirmed' : 'badge-lead'}">${c.status}</span></td>
+          <td><span class="badge ${c.status.startsWith('Confirmed') || c.status === 'Piece confirmed' ? 'badge-confirmed' : 'badge-lead'}">${c.status}</span></td>
           <td>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px">
-              <a class="btn-link btn-primary" target="_blank" rel="noopener" href="${fsCollectionUrl(c.collectionId)}">Open Collection ↗</a>
-              <a class="btn-link" target="_blank" rel="noopener" href="${fsSurnameUrl(c.collectionId, 'Parker')}">Try “Parker” ↗</a>
+              ${c.freecenUrl ? `<a class="btn-link btn-primary" target="_blank" rel="noopener" href="${c.freecenUrl}">View FreeCEN ↗</a>` : `<a class="btn-link btn-primary" target="_blank" rel="noopener" href="${fsSurnameUrl(c.collectionId, c.surname || 'Worswick')}">Search “${c.surname || 'Worswick'}” ↗</a>`}
+              <a class="btn-link" target="_blank" rel="noopener" href="${fsCollectionUrl(c.collectionId)}">Open Collection ↗</a>
             </div>
             <div style="font-size:0.76rem;color:var(--ink-muted)">${c.hint}</div>
           </td>
