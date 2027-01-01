@@ -1074,7 +1074,7 @@
       { year: 1841, series: 'HO 107', collectionId: '1493745', status: 'Pending verification', hint: 'Try James Hartley (Gamekeeper) or Worswick in Downham', surname: 'Hartley' },
       { year: 1851, series: 'HO 107/2256', collectionId: '2563939', status: 'Piece confirmed', hint: 'Downham sits in Piece 2256 (Folios ~85–100); try Worswick or Hartley', surname: 'Worswick' },
       { year: 1861, series: 'RG 9/3086', collectionId: '1493747', status: 'Confirmed (FreeCEN)', hint: 'Gerna Sch. 60: James Worswick (47), Mary (32), Mary Ann (21), Margaret (12)', surname: 'Worswick', freecenUrl: 'https://www.freecen.org.uk/search_records/59036df6e9379091b1c00b22?dwel=59036df1e9379091b1bff57b&page_number=0' },
-      { year: 1871, series: 'RG 10', collectionId: '1538354', status: 'Pending verification', hint: 'Open Mary Bulcock (LJRH-BVM) → Similar Records → 1871 Census for James & Mary Worswick!', surname: 'Worswick' },
+      { year: 1871, series: 'RG 10 (ED 7)', collectionId: '1538354', status: 'Confirmed (FamilySearch)', hint: 'HH 56: James Worswick (57, Farmer), Mary (42), Thomas Thornber (18), Edward Brennand (12)', surname: 'Worswick', freecenUrl: 'https://www.familysearch.org/ark:/61903/1:1:KD6Z-1ZR' },
       { year: 1881, series: 'RG 11/4171', collectionId: '2562194', status: 'Confirmed (FamilySearch)', hint: 'Folio 67: James Worswick (67, 628 acres, 2 labs), Mary (52), James W. Sagar (18), James Young (25)', surname: 'Worswick', freecenUrl: 'https://www.familysearch.org/ark:/61903/1:1:Q275-FJHL' },
       { year: 1891, series: 'RG 12/3387', collectionId: '1865747', status: 'Confirmed (FreeCEN)', hint: 'Gerna Dwel. 82 / Sch. 45: James Worswick (77), Mary (62), Sagar & servants', surname: 'Worswick', freecenUrl: 'https://www.freecen.org.uk/search_records/68a35aeeb18f7c677a44e420?dwel=82&page_number=0' },
       { year: 1901, series: 'RG 13', collectionId: '1888129', status: 'Pending verification', hint: 'Search Arthur William Hartley (b. c. 1867, Rochdale) — at Gerna by 1905', surname: 'Hartley' },
@@ -1203,11 +1203,11 @@
       {
         date: '1871',
         era: 'Victorian',
-        confidence: 'lead',
-        title: '1871 Census — Pending extract (Mary Worswick attached in tree)',
-        body: 'James & Mary Worswick are confirmed in 1861, 1881, and 1891, and FamilySearch shows an 1871 census attached to Mary (née Bulcock, LJRH-BVM). Open that record to confirm the exact 1871 household and acreage.',
-        sourceLabel: 'Search “Worswick” (1871)',
-        sourceUrl: fsSurnameUrl('1538354', 'Worswick')
+        confidence: 'confirmed',
+        title: '1871 Census — James & Mary Worswick (plus 2 Yorkshire youths)',
+        body: 'RG 10, Downham, ED 7, Sub-District Clitheroe, Household ID 56 (FamilySearch ARK KD6Z-1ZR): James Worswick (57, Farmer, b. Downham), wife Mary (42, b. Downham; née Bulcock), Thomas Thornber (18, b. Easington, Yorks), and Edward Brennand (12, b. Settle, Yorks). Confirms continuous Worswick tenancy from 1861 through 1891.',
+        sourceLabel: 'FamilySearch 1871 Record',
+        sourceUrl: 'https://www.familysearch.org/ark:/61903/1:1:KD6Z-1ZR'
       },
       {
         date: '1881',
@@ -1440,6 +1440,12 @@
         url: 'https://www.freecen.org.uk/search_records/59036df6e9379091b1c00b22?dwel=59036df1e9379091b1bff57b&page_number=0',
         confidence: 'confirmed',
         note: 'James Worswick (47), Mary (32), Mary Ann (21), Margaret (12) + full Downham ED 7 enumerator route.'
+      },
+      {
+        title: 'FamilySearch — 1871 Census, Downham (ED 7, Household 56)',
+        url: 'https://www.familysearch.org/ark:/61903/1:1:KD6Z-1ZR',
+        confidence: 'confirmed',
+        note: 'James Worswick (57, Farmer), Mary (42), Thomas Thornber (18, b. Easington, Yorks), Edward Brennand (12, b. Settle, Yorks).'
       },
       {
         title: 'FamilySearch — 1881 Census, Downham (RG11/4171, Folio 67)',
