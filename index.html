@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gerna Farm — Biography of a House (Downham, Lancashire)</title>
+  <meta name="description" content="Primary-source history, timeline of occupants, etymology, architecture, and historic maps of Gerna Farm, Downham, near Clitheroe, Lancashire (BB7 4BU)." />
+  <meta name="theme-color" content="#2f5d3a" id="themeColorMeta" />
+  <link rel="manifest" href="manifest.webmanifest?v=1" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('gerna-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-2: #efece3;
+      --surface-3: #e5e0d4;
+      --ink: #1c221d;
+      --ink-muted: #525d54;
+      --ink-soft: #6e786f;
+      --primary: #2f5d3a;
+      --primary-hover: #254b2e;
+      --primary-soft: #dfebe1;
+      --primary-ink: #1b3d23;
+      --accent: #a67432;
+      --accent-soft: #f5ebd8;
+      --border: #dcd7c9;
+      --shadow-sm: 0 1px 2px rgba(28, 34, 29, 0.06), 0 1px 1px rgba(28, 34, 29, 0.04);
+      --shadow-md: 0 8px 24px rgba(28, 34, 29, 0.09);
+
+      --confirmed-bg: #dff0e2;
+      --confirmed-ink: #1e5629;
+      --confirmed-border: #b6d8bc;
+
+      --likely-bg: #f8ecd5;
+      --likely-ink: #7a4f12;
+      --likely-border: #e5cb97;
+
+      --lead-bg: #e5ebf3;
+      --lead-ink: #274870;
+      --lead-border: #c2d1e4;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121613;
+      --surface: #1a201b;
+      --surface-2: #222923;
+      --surface-3: #2c352d;
+      --ink: #eef1ec;
+      --ink-muted: #b0bab1;
+      --ink-soft: #8a958b;
+      --primary: #8fd19e;
+      --primary-hover: #a6dfb3;
+      --primary-soft: #213827;
+      --primary-ink: #c6f0cf;
+      --accent: #e0b26d;
+      --accent-soft: #382c1a;
+      --border: #2f3830;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
+
+      --confirmed-bg: #1c3622;
+      --confirmed-ink: #9be0a8;
+      --confirmed-border: #2e5937;
+
+      --likely-bg: #362916;
+      --likely-ink: #f0ca86;
+      --likely-border: #594322;
+
+      --lead-bg: #1c2c40;
+      --lead-ink: #a2c7f2;
+      --lead-border: #2e4869;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 64px;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--surface-2); }
+    .icon-btn svg { width: 18px; height: 18px; }
+
+    /* Desktop Tabs */
+    .desktop-nav {
+      display: flex;
+      gap: 6px;
+      padding: 0 0 10px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { background: var(--surface-2); color: var(--ink); }
+    .nav-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary-ink);
+      border-color: var(--confirmed-border);
+    }
+    .nav-tab svg { width: 17px; height: 17px; }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 600;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      justify-content: space-around;
+    }
+    .mobile-nav button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      min-width: 68px;
+    }
+    .mobile-nav button.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .mobile-nav svg { width: 20px; height: 20px; }
+
+    /* Hero */
+    .hero {
+      margin: 20px 0 22px;
+      padding: 26px 26px 24px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(120% 100% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+        linear-gradient(145deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+      max-width: 72ch;
+      font-size: 0.98rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Section visibility */
+    .view-section { display: none; padding-top: 4px; }
+    .view-section.active { display: block; }
+
+    /* Controls / Filters */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { background: var(--surface-2); color: var(--ink); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .chip.active { color: #0f1b12; }
+
+    .search-input {
+      width: min(100%, 280px);
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    /* Confidence Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-confirmed {
+      background: var(--confirmed-bg);
+      color: var(--confirmed-ink);
+      border-color: var(--confirmed-border);
+    }
+    .badge-likely {
+      background: var(--likely-bg);
+      color: var(--likely-ink);
+      border-color: var(--likely-border);
+    }
+    .badge-lead {
+      background: var(--lead-bg);
+      color: var(--lead-ink);
+      border-color: var(--lead-border);
+    }
+    .badge-era {
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      border-color: var(--border);
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 26px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: var(--border);
+    }
+    .tl-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .tl-item:hover {
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+      box-shadow: var(--shadow-md);
+    }
+    .tl-dot {
+      position: absolute;
+      left: -23px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+    .tl-dot.likely { background: var(--accent); }
+    .tl-dot.lead { background: var(--lead-ink); }
+    .tl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tl-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.02em;
+    }
+    .tl-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tl-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 650;
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+    .tl-body {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+    .tl-meta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none !important;
+      cursor: pointer;
+    }
+    .btn-link:hover {
+      background: var(--primary-soft);
+      border-color: var(--confirmed-border);
+      color: var(--primary-ink);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    [data-theme="dark"] .btn-primary { color: #0f1b12; }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+    [data-theme="dark"] .btn-primary:hover { color: #0f1b12; }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card h2 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      margin: 0 0 8px;
+      line-height: 1.25;
+    }
+    .card h3 {
+      font-size: 1rem;
+      margin: 16px 0 6px;
+      color: var(--ink);
+    }
+    .card p { margin: 0 0 10px; color: var(--ink-muted); font-size: 0.93rem; }
+    .card p:last-child { margin-bottom: 0; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+
+    /* Map */
+    #map {
+      width: 100%;
+      height: 460px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      z-index: 1;
+    }
+    .nls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .nls-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      text-decoration: none !important;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .nls-card:hover {
+      background: var(--primary-soft);
+      border-color: var(--confirmed-border);
+    }
+    .nls-card strong { font-size: 0.9rem; color: var(--ink); }
+    .nls-card span { font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: var(--surface-2);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Callout */
+    .callout {
+      background: var(--primary-soft);
+      border: 1px solid var(--confirmed-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      color: var(--primary-ink);
+      font-size: 0.9rem;
+      margin: 12px 0;
+    }
+    .callout.amber {
+      background: var(--accent-soft);
+      border-color: var(--likely-border);
+      color: var(--likely-ink);
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 32px;
+      padding: 20px 0 8px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 900;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .place-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .place-pill {
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .place-pill:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .place-pill strong { display: block; font-size: 0.88rem; }
+    .place-pill span { display: block; font-size: 0.76rem; color: var(--ink-muted); margin-top: 2px; }
+
+    .variant-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .variant-pill {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 720px) {
+      .desktop-nav { display: none; }
+      .mobile-nav { display: flex; }
+      .hero { padding: 20px 18px; }
+      #map { height: 360px; }
+      .hide-mobile { display: none; }
+    }
+    @media (min-width: 721px) {
+      body { padding-bottom: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand">
+          <img src="icons/icon-192.png" alt="Gerna Farm emblem" />
+          <div style="min-width:0">
+            <div class="brand-title">Gerna Farm Archive</div>
+            <div class="brand-sub">Downham, Clitheroe, Lancashire · BB7 4BU</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn hide-mobile" id="copyCoordsBtn" title="Copy Gerna Farm coordinates">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>53.8908, -2.3335</span>
+          </button>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle light or dark theme">
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </div>
+      </div>
+      <nav class="desktop-nav" aria-label="Primary sections">
+        <button class="nav-tab active" data-tab="timeline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Timeline
+        </button>
+        <button class="nav-tab" data-tab="map">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg>
+          Map &amp; Historic OS
+        </button>
+        <button class="nav-tab" data-tab="stories">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Stories &amp; Etymology
+        </button>
+        <button class="nav-tab" data-tab="sources">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+          Sources &amp; Leads
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">Biography of a House · Pendle Hill &amp; Ribble Valley</div>
+      <h1>Gerna Farm, Downham</h1>
+      <p>
+        A primary-source chronicle of the farmstead and surrounding reef knoll on the northern flank of Pendle Hill —
+        within the historic Downham Hall / Assheton Estate, Lancashire. Every entry is strictly labeled as
+        <strong>Confirmed</strong> (primary record), <strong>Likely</strong> (reasoned inference), or
+        <strong>Lead</strong> (open research target).
+      </p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">c. 1300</div>
+          <div class="stat-label">Earliest recorded name (<em>Greenhow</em>)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">1558</div>
+          <div class="stat-label">Assheton family acquires Downham</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">1844</div>
+          <div class="stat-label">Tall Gerna Farm barn datestone</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">BB7 4BU</div>
+          <div class="stat-label">Pendle Road · SD 7892 4349 (hill)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE TAB -->
+    <section class="view-section active" id="tab-timeline">
+      <div class="toolbar">
+        <div class="chip-group" id="confidenceFilters" role="group" aria-label="Filter by confidence">
+          <button class="chip active" data-filter="all">All (<span id="count-all">0</span>)</button>
+          <button class="chip" data-filter="confirmed">Confirmed (<span id="count-confirmed">0</span>)</button>
+          <button class="chip" data-filter="likely">Likely (<span id="count-likely">0</span>)</button>
+          <button class="chip" data-filter="lead">Open Leads (<span id="count-lead">0</span>)</button>
+        </div>
+        <input class="search-input" id="timelineSearch" type="search" placeholder="Filter timeline (e.g. 1844, Clement, census)..." aria-label="Filter timeline entries" />
+      </div>
+      <div class="timeline" id="timelineList"></div>
+    </section>
+
+    <!-- MAP TAB -->
+    <section class="view-section" id="tab-map">
+      <div class="stack">
+        <div class="card">
+          <h2>Interactive Map — Gerna Farm &amp; Downham Estate</h2>
+          <p>
+            Centered on Gerna Farm (approximate user-provided coordinates <code>53.8908, -2.3335</code>) and the
+            neighbouring <strong>Gerna Hill</strong> Carboniferous reef knoll (<code>SD 7892 4349</code> /
+            <code>53.8872, -2.3221</code>, Gazetteer of British Place Names). Use the layer control (top-right of the map)
+            to switch between street, topographic contours, and satellite imagery.
+          </p>
+          <div id="map"></div>
+          <div class="place-list" id="placeList"></div>
+        </div>
+
+        <div class="card">
+          <h2>Side-by-Side Historic OS Maps (NLS)</h2>
+          <p>
+            Direct links to the <strong>National Library of Scotland</strong> georeferenced side-by-side viewer centered on
+            Gerna Farm. Downham is covered by <strong>Ordnance Survey Lancashire Sheet XLVII (Sheet 47)</strong>.
+          </p>
+          <div class="nls-grid">
+            <a class="nls-card" target="_blank" rel="noopener" href="https://maps.nls.uk/geo/explore/side-by-side/#zoom=16&lat=53.8908&lon=-2.3335&layers=6&right=ESRIWorld">
+              <strong>1840s–1880s · OS Six-Inch (1st Ed.)</strong>
+              <span>Surveyed ~1844, published ~1847 vs. Satellite</span>
+            </a>
+            <a class="nls-card" target="_blank" rel="noopener" href="https://maps.nls.uk/geo/explore/side-by-side/#zoom=17&lat=53.8908&lon=-2.3335&layers=168&right=ESRIWorld">
+              <strong>1892–1914 · OS 25-Inch</strong>
+              <span>Detailed farmyard, barn &amp; field boundaries</span>
+            </a>
+            <a class="nls-card" target="_blank" rel="noopener" href="https://maps.nls.uk/geo/explore/side-by-side/#zoom=16&lat=53.8908&lon=-2.3335&layers=193&right=osm">
+              <strong>1930s–1960s · OS Six-Inch</strong>
+              <span>Inter-war &amp; post-war comparison vs. OSM</span>
+            </a>
+            <a class="nls-card" target="_blank" rel="noopener" href="https://maps.nls.uk/geo/explore/side-by-side/#zoom=16&lat=53.8908&lon=-2.3335&layers=6&right=LIDAR_DTM_1m">
+              <strong>1840s OS vs. 1m LiDAR DTM</strong>
+              <span>Reveals reef knolls, tracks &amp; earthworks</span>
+            </a>
+          </div>
+          <div class="callout amber" style="margin-top:14px">
+            <strong>Tithe Map Note:</strong> Samuel Lewis's <em>Topographical Dictionary of England</em> (1848) notes that Downham chapelry was
+            <strong>"nearly all tithe-free"</strong> (1,870 acres in Downham township). That likely explains why no standard Downham tithe map appears in national online indexes — verify estate surveys in Lancashire Archives (<code>DDHCL</code> / Assheton papers) instead.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORIES & ETYMOLOGY TAB -->
+    <section class="view-section" id="tab-stories">
+      <div class="stack">
+        <div class="card">
+          <h2>Narrative Arc</h2>
+          <p>
+            High on the green shoulder of Pendle Hill above the limestone village of Downham, Gerna Farm takes its name from the very knoll beneath its fields — recorded as <em>Greenhow</em> as early as <strong>c. 1300</strong> and <em>Grenawe</em> in <strong>1306</strong>. For nearly half a millennium its land formed part of the Downham Estate held by the Assheton family from <strong>1558</strong>. In <strong>1844</strong>, during a wave of estate farm rebuilding under the Asshetons, the farmstead received its landmark tall stone barn. Through the 19th and 20th centuries successive tenant families worked the slopes beneath the Clitheroe reef knolls — from the yet-to-be-confirmed Victorian census households, to <strong>Max and Elsie Clement</strong> after the Second World War, and later <strong>Colin and Jennie Aspinall</strong>, who raised their family there while keeping the farm's long conversation with Downham village alive.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-confirmed">Confirmed · Primary Medieval Forms</span>
+            <h2 style="margin-top:8px">Name &amp; Etymology: <em>Greenhow</em> → <em>Gerna</em></h2>
+            <p>
+              The <em>Victoria County History of Lancashire</em> (Vol. 6, Downham township) preserves three early 14th-century spellings tied directly to land near Downham chapel:
+            </p>
+            <div class="variant-list">
+              <span class="variant-pill">Greenhow (c. 1300)</span>
+              <span class="variant-pill">Greenhow (1305)</span>
+              <span class="variant-pill">Grenawe (1306)</span>
+              <span class="variant-pill">Gerna (modern)</span>
+            </div>
+            <p>
+              <strong>1305</strong> (<em>De Lacy Compoti</em>, Chetham Soc., p. 107): <em>"10d. for the pasture of Greenhow, &amp;c."</em><br />
+              <strong>c. 1300</strong> (<em>Whalley Coucher</em>, i, 320–321): Roger, rector of Whalley, granted 4 acres under <em>Greenhow</em> to Jordan son of William the Skinner at 2s. rent; William de Greenhow later returned them to endow the chapel.<br />
+              <strong>1306</strong>: William de <em>'Grenawe'</em> granted a spinney in Holcliff Field to Master Henry de Downham.
+            </p>
+            <p>
+              <span class="badge badge-likely">Likely · Linguistic Root</span>
+              Old English <em>grēne</em> ("green") + <em>hōh</em> ("hill-spur / mound") or cognate Old Norse <em>haugr</em> ("mound / hill") — fitting <strong>Gerna Hill</strong>, one of the grassy Carboniferous Waulsortian limestone reef knolls of the Clitheroe Reef Belt.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-confirmed">Confirmed · Architectural Survey</span>
+            <h2 style="margin-top:8px">The Tall Barn of 1844 &amp; Estate Building</h2>
+            <p>
+              During the <strong>Historic Farm Buildings Group Lancashire Conference</strong> (20 September 2014, reported by Pendle Heritage Centre), delegates toured Downham Hall Estate farms and singled out:
+            </p>
+            <div class="callout">
+              “Highlights were the pretty Clay House and Barn of 1839, <strong>the incredibly tall Gerna Farm barn of 1844</strong> and the New Close Farm field barn with its perfect nineteenth century cattle stalls.”
+            </div>
+            <p>
+              This aligns with Elizabeth Wrigley's <em>A Walk Around Downham</em>, noting that <strong>William II Assheton (b. 1788)</strong> and <strong>Ralph Assheton (1830–1907)</strong> rebuilt and improved estate farms across Downham on older medieval sites. A 2019 Downham History Group talk notes typical estate barns were built of rubble limestone with sandstone lintels, oak beams, slit vents, stop-chamfered doors, elliptical cart entrances, and post-1850 blue Welsh slate roofs brought by railway.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <span class="badge badge-confirmed">Confirmed · Manor &amp; Estate</span>
+            <h2 style="margin-top:8px">Downham Hall &amp; Assheton Estate</h2>
+            <p>
+              Downham manor was granted to <strong>John de Dinelay</strong> in 1354 by Henry, Duke of Lancaster. Henry Dinelay sold it to <strong>Ralph Greenacres</strong> in 1545, who sold it in <strong>1558</strong> to <strong>Richard Assheton</strong> (purchaser of Whalley Abbey).
+            </p>
+            <p>
+              In the <strong>1873</strong> <em>Great Landowners of Lancashire</em> return, Ralph Assheton of Downham Hall held <strong>3,670 acres</strong> in Lancashire (£4,610 rental value; 3,741 acres total). In <strong>1945</strong>, Ralph Assheton (created 1st Baron Clitheroe in 1955) repurchased the remnants of the Honour of Clitheroe from the Clitheroe Estate Company (formed 1896), reincorporating Downham.
+            </p>
+            <p>
+              Tax snapshots from VCH: <strong>1666 Hearth Tax</strong> recorded 74 liable hearths in Downham (Sir Ralph Assheton 10, Robert Bulcock 5). <strong>1787 Land Tax</strong> shows William Assheton paying about half the township total.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-confirmed">Confirmed · Village Newsletter</span>
+            <h2 style="margin-top:8px">Village Lore: “Max never really left Downham”</h2>
+            <p>
+              The August 2011 <em>Downham Village Newsletter</em> published a warm obituary following the funeral of <strong>Max Clement</strong> (aged 77) at St Leonard's Church on <strong>11 July 2011</strong>:
+            </p>
+            <p>
+              Max came from a farming family in Garstang. His family moved to Gerna Farm <em>"after the war"</em> (c. 1945–46). He met <strong>Elsie</strong> at a dance in Newton, married at Slaidburn in <strong>1960</strong>, and together they ran Gerna for <strong>25 years</strong> before moving to Clitheroe (c. 1982). Their children were <strong>Dale</strong> (who died as a young man), <strong>Donna</strong>, and <strong>Michelle</strong>.
+            </p>
+            <p>
+              Even after moving to Clitheroe, Max and Elsie would still walk past Gerna and chat with the next occupiers, <strong>Colin and Jennie Aspinall</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Publicly Licensed Context Imagery (Wikimedia Commons / Geograph)</h2>
+          <p>
+            Verified CC-licensed photographs of Downham parish landmarks surrounding Gerna Farm. Click any card to view full resolution and license attribution on Wikimedia Commons.
+          </p>
+          <div class="nls-grid">
+            <a class="nls-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Downham_Village_-_geograph.org.uk_-_22337.jpg">
+              <strong>Downham Village</strong>
+              <span>Geograph 22337 · CC BY-SA</span>
+            </a>
+            <a class="nls-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Parish_Church_of_St_Leonard,_Downham_-_geograph.org.uk_-_410968.jpg">
+              <strong>St Leonard's Church, Downham</strong>
+              <span>Geograph 410968 · Grade II* Listed</span>
+            </a>
+            <a class="nls-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Old_Well_Hall,_Downham_-_geograph.org.uk_-_908325.jpg">
+              <strong>Old Well Hall, Downham</strong>
+              <span>Geograph 908325 · Grade II* Listed</span>
+            </a>
+            <a class="nls-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Downham_Mill_-_geograph.org.uk_-_778840.jpg">
+              <strong>Downham Mill</strong>
+              <span>Geograph 778840 · Listed Building 1072138</span>
+            </a>
+            <a class="nls-card" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Barn_in_Downham,_Lancashire.jpg">
+              <strong>Stone Barn in Downham</strong>
+              <span>Wikimedia Commons · CC BY-SA 4.0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES & LEADS TAB -->
+    <section class="view-section" id="tab-sources">
+      <div class="stack">
+        <div class="card">
+          <h2>1841–1921 Census Deep Links (FamilySearch)</h2>
+          <p>
+            Every link below opens <strong>FamilySearch</strong> pre-filtered to the exact UK census collection and
+            <code>Downham, Lancashire, England</code>. Use the <strong>“Gerna” keyword link</strong> first, or browse the
+            <strong>full Downham</strong> link to trace the enumerator's route past Clay House, Barkerfield, and Worsaw End!
+            (Free FamilySearch Google sign-in required.)
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Census Year</th>
+                  <th>TNA Series</th>
+                  <th>Status</th>
+                  <th>Pre-Filled FamilySearch Links</th>
+                </tr>
+              </thead>
+              <tbody id="censusTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Verified Primary &amp; Secondary Sources</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Confidence</th>
+                  <th>What It Documents</th>
+                </tr>
+              </thead>
+              <tbody id="sourcesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Open Research Leads &amp; Archive Call Numbers</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Target</th>
+                  <th>Repository / Tool</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Manor Court Rolls &amp; Estate Papers (1399–1797)</strong></td>
+                  <td>Lancashire Archives · Ref <code>DDHCL</code></td>
+                  <td>2001 accession of Downham manorial documents and estate records. Key source for pre-1841 leases of <em>Greenhow / Gerna</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Downham Benevolent Society (1785–1900)</strong></td>
+                  <td>Lancashire Archives · Ref <code>DDX 28/341</code></td>
+                  <td>Centenary records naming local farmers (e.g., Thomas James Holgate 1892, Thomas Parker 1895, John Hargreaves 1897 — leads only, not yet tied to Gerna).</td>
+                </tr>
+                <tr>
+                  <td><strong>1939 Register</strong></td>
+                  <td>Findmypast / Ancestry / FamilySearch</td>
+                  <td>Bridge between the 1921 census and the Clement family's post-WWII arrival at Gerna Farm.</td>
+                </tr>
+                <tr>
+                  <td><strong>St Leonard's Parish Registers</strong></td>
+                  <td><a href="https://www.lan-opc.org.uk/Downham/stleonard/index.html" target="_blank" rel="noopener">Lancashire OPC — Downham</a></td>
+                  <td>Search baptisms, marriages, and burials with Abode containing <em>Gerna / Gernah / Greenhow</em>.</td>
+                </tr>
+                <tr>
+                  <td><strong>GOV.UK Probate Calendar</strong></td>
+                  <td><a href="https://probatesearch.service.gov.uk/" target="_blank" rel="noopener">probatesearch.service.gov.uk</a></td>
+                  <td>Once Victorian tenant surnames are confirmed from census returns, pull free pre-1967 probate images for exact death dates, executors, and estate values.</td>
+                </tr>
+                <tr>
+                  <td><strong>Historic Newspapers</strong></td>
+                  <td>British Newspaper Archive / Clitheroe Advertiser</td>
+                  <td>Search <code>"Gerna Farm" Downham</code> and <code>"Gerna" Downham</code> for farm sales, tenancies, Pendle Hill weather stories, and agricultural shows.</td>
+                </tr>
+                <tr>
+                  <td><strong>Lancashire BMD</strong></td>
+                  <td><a href="https://www.lancashirebmd.org.uk/" target="_blank" rel="noopener">lancashirebmd.org.uk</a></td>
+                  <td>Confirm local Clitheroe/Downham civil registration indexes for 19th–20th c. tenant families.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Gerna Farm Archive · Downham, Lancashire (BB7 4BU)</span>
+      <span>Strict primary-source discipline · Confirmed / Likely / Lead</span>
+    </footer>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Primary sections">
+    <button class="active" data-tab="timeline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Timeline</span>
+    </button>
+    <button data-tab="map">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l-6 3V6l6-3 6 3 6-3v15l-6 3-6-3z"/><path d="M9 3v15M15 6v15"/></svg>
+      <span>Map</span>
+    </button>
+    <button data-tab="stories">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Stories</span>
+    </button>
+    <button data-tab="sources">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+      <span>Sources</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // DATA — Strictly sourced. Never invent occupants, dates, or room layouts.
+    // =========================================================================
+    const GERNA_COORDS = [53.8908, -2.3335];
+
+    const CENSUS_LINKS = [
+      { year: 1841, series: 'HO 107', collectionId: '1493745', status: 'Pending verification' },
+      { year: 1851, series: 'HO 107', collectionId: '2563939', status: 'Pending verification' },
+      { year: 1861, series: 'RG 9',   collectionId: '1493747', status: 'Pending verification' },
+      { year: 1871, series: 'RG 10',  collectionId: '1538354', status: 'Pending verification' },
+      { year: 1881, series: 'RG 11',  collectionId: '2562194', status: 'Pending verification' },
+      { year: 1891, series: 'RG 12',  collectionId: '1865747', status: 'Pending verification' },
+      { year: 1901, series: 'RG 13',  collectionId: '1888129', status: 'Pending verification' },
+      { year: 1911, series: 'RG 14',  collectionId: '1921547', status: 'Pending verification' },
+      { year: 1921, series: 'RG 15',  collectionId: '5000564', status: 'Pending verification' }
+    ];
+
+    function fsUrl(collectionId, keyword) {
+      const params = new URLSearchParams();
+      params.set('f.collectionId', collectionId);
+      params.set('q.residencePlace', 'Downham, Lancashire, England');
+      if (keyword) params.set('q.keyword', keyword);
+      return `https://www.familysearch.org/en/search/record/results?${params.toString()}`;
+    }
+
+    const TIMELINE = [
+      {
+        date: 'c. 1300',
+        era: 'Medieval',
+        confidence: 'confirmed',
+        title: 'Four acres under “Greenhow” endowed to Downham chapel',
+        body: 'In the Whalley Coucher (i, 320–321), Roger rector of Whalley granted four acres under Greenhow to Jordan son of William the Skinner at 2s. rent. William de Greenhow, probably Jordan’s son, gave the land back to endow Downham chapel.',
+        sourceLabel: 'VCH Lancashire Vol. 6',
+        sourceUrl: 'https://www.british-history.ac.uk/vch/lancs/vol6/pp552-558'
+      },
+      {
+        date: '1305',
+        era: 'Medieval',
+        confidence: 'confirmed',
+        title: 'Pasture of “Greenhow” in the De Lacy Compoti',
+        body: 'Estate accounts of the de Lacy lords of Clitheroe record “10d. for the pasture of Greenhow, &c.” (De Lacy Compoti, Chetham Soc., p. 107) — confirming grazing value on the green reef knoll beside Downham.',
+        sourceLabel: 'VCH Lancashire Vol. 6 (fn. 10)',
+        sourceUrl: 'https://www.british-history.ac.uk/vch/lancs/vol6/pp552-558'
+      },
+      {
+        date: '1306',
+        era: 'Medieval',
+        confidence: 'confirmed',
+        title: 'William de “Grenawe” grants a spinney in Holcliff Field',
+        body: 'A Liverpool Free Library deed records William de ‘Grenawe’ granting a spinney in Holcliff Field to Master Henry de Downham — showing the phonetic transition from Greenhow towards modern Gerna.',
+        sourceLabel: 'VCH Lancashire Vol. 6 (fn. 64)',
+        sourceUrl: 'https://www.british-history.ac.uk/vch/lancs/vol6/pp552-558'
+      },
+      {
+        date: '1354 → 1558',
+        era: 'Manorial',
+        confidence: 'confirmed',
+        title: 'Dinelay, Greenacres, and the Assheton acquisition',
+        body: 'Downham manor was granted to John de Dinelay in 1354 by Henry, Duke of Lancaster. Henry Dinelay sold it to Ralph Greenacres in 1545; in 1558 it passed to Richard Assheton (purchaser of Whalley Abbey), beginning nearly five centuries of Assheton ownership.',
+        sourceLabel: 'VCH Lancashire Vol. 6',
+        sourceUrl: 'https://www.british-history.ac.uk/vch/lancs/vol6/pp552-558'
+      },
+      {
+        date: '1666 & 1787',
+        era: 'Early Modern',
+        confidence: 'confirmed',
+        title: 'Township tax context (Hearth Tax & Land Tax)',
+        body: 'The 1666 Hearth Tax counted 74 liable hearths in Downham (Sir Ralph Assheton 10, Robert Bulcock 5, five houses with 3). The 1787 Land Tax records William Assheton paying about half the township total.',
+        sourceLabel: 'VCH Lancashire Vol. 6',
+        sourceUrl: 'https://www.british-history.ac.uk/vch/lancs/vol6/pp552-558'
+      },
+      {
+        date: '1841',
+        era: 'Victorian',
+        confidence: 'lead',
+        title: '1841 Census — Occupant awaiting verification',
+        body: 'No verified FreeCEN extract for Gerna Farm yet. Check the 1841 census (HO 107) on FamilySearch for Downham township to establish whether a pre-1844 farmhouse stood on the site.',
+        sourceLabel: 'Search 1841 Census (Gerna)',
+        sourceUrl: fsUrl('1493745', 'Gerna'),
+        altLabel: 'Browse all Downham 1841',
+        altUrl: fsUrl('1493745', '')
+      },
+      {
+        date: '1844',
+        era: 'Victorian',
+        confidence: 'confirmed',
+        title: 'The tall Gerna Farm barn built on the Downham Estate',
+        body: 'The Historic Farm Buildings Group Lancashire Conference (20 Sep 2014) visited the Downham Hall estate and highlighted “the incredibly tall Gerna Farm barn of 1844,” built during a wave of estate farm rebuilding under the Asshetons.',
+        sourceLabel: 'Pendle Heritage Centre (2014)',
+        sourceUrl: 'https://www.pendleheritage.co.uk/2014/09/20/historic-farm-buildings-group-lancashire-conference-saturday/'
+      },
+      {
+        date: '1844–1848',
+        era: 'Victorian',
+        confidence: 'confirmed',
+        title: 'OS 1st Edition Six-Inch survey & tithe-free status',
+        body: 'Ordnance Survey Lancashire Sheet XLVII (47) surveyed the township (~1844, published ~1847). Samuel Lewis’s Topographical Dictionary (1848) notes Downham chapelry was “nearly all tithe-free.”',
+        sourceLabel: 'NLS 1840s OS Side-by-Side',
+        sourceUrl: 'https://maps.nls.uk/geo/explore/side-by-side/#zoom=16&lat=53.8908&lon=-2.3335&layers=6&right=ESRIWorld',
+        altLabel: 'Lewis 1848 (BHO)',
+        altUrl: 'https://www.british-history.ac.uk/topographical-dict/england/pp84-88'
+      },
+      {
+        date: '1851–1891',
+        era: 'Victorian',
+        confidence: 'lead',
+        title: 'Mid- to late-Victorian censuses (1851–1891)',
+        body: 'Occupant households for 1851, 1861, 1871, 1881, and 1891 are pending verification. Use the pre-filled FamilySearch links in the Sources & Leads tab to pull exact schedules and trace the enumerator route from Downham village past Clay House and Gerna.',
+        sourceLabel: 'Open Census Links Table',
+        actionTab: 'sources'
+      },
+      {
+        date: '1873',
+        era: 'Victorian',
+        confidence: 'confirmed',
+        title: 'Ralph Assheton in Great Landowners of Lancashire',
+        body: 'Ralph Assheton of Downham Hall held 3,670 acres in Lancashire (£4,610 rental value; 3,741 acres total), framing Gerna Farm as part of a consolidated gentry estate.',
+        sourceLabel: 'VCH Lancashire Vol. 6',
+        sourceUrl: 'https://www.british-history.ac.uk/vch/lancs/vol6/pp552-558'
+      },
+      {
+        date: '1901–1921',
+        era: 'Edwardian',
+        confidence: 'lead',
+        title: 'Early 20th-century censuses (1901, 1911 & 1921)',
+        body: 'Occupants for 1901 (RG 13), 1911 (RG 14 — which includes room counts!), and 1921 (RG 15) await verification. The 1911 schedule will be especially valuable for reconstructing the farmhouse room by room.',
+        sourceLabel: 'Search 1911 Census (Gerna)',
+        sourceUrl: fsUrl('1921547', 'Gerna'),
+        altLabel: 'Search 1921 Census (Gerna)',
+        altUrl: fsUrl('5000564', 'Gerna')
+      },
+      {
+        date: '1945',
+        era: '20th Century',
+        confidence: 'confirmed',
+        title: 'Honour of Clitheroe repurchased by Ralph Assheton',
+        body: 'Ralph Assheton (later 1st Baron Clitheroe, 1955) bought the remnants of the Honour of Clitheroe from the Clitheroe Estate Company (created 1896), bringing Downham back into the historic Honour.',
+        sourceLabel: 'VCH / Downham estate history',
+        sourceUrl: 'https://www.british-history.ac.uk/vch/lancs/vol6/pp552-558'
+      },
+      {
+        date: 'c. 1945–1982',
+        era: '20th Century',
+        confidence: 'likely',
+        title: 'The Clement family tenancy (confirmed household; dates approx.)',
+        body: 'The August 2011 Downham Village Newsletter states that Max Clement’s family (originally from Garstang) moved to Gerna “after the war.” Max married Elsie at Slaidburn in 1960; the couple ran Gerna for 25 years, leaving for Clitheroe “twenty-nine years ago” (≈ 1982). Children: Dale, Donna, and Michelle.',
+        sourceLabel: 'Downham Village Newsletter (Aug 2011)',
+        sourceUrl: 'http://www.downhamvillage.org.uk/images/newsletter/newsletter_august_2011.pdf'
+      },
+      {
+        date: '2011',
+        era: 'Modern',
+        confidence: 'confirmed',
+        title: 'Max Clement’s funeral & the Aspinall family at Gerna Farm',
+        body: 'Max Clement’s funeral took place at St Leonard’s, Downham on 11 July 2011. The August 2011 obituary confirms Colin and Jennie Aspinall as the occupiers of Gerna Farm — where Max and Elsie would still walk up to chat. Colin (b. 1960) and Jennie (née Thomas, b. 1960) moved from Barley, Pendle and raised Jamie (1986), William (1988), and Heather (1993).',
+        sourceLabel: 'Downham Village Newsletter (Aug 2011)',
+        sourceUrl: 'http://www.downhamvillage.org.uk/images/newsletter/newsletter_august_2011.pdf'
+      },
+      {
+        date: '2014',
+        era: 'Modern',
+        confidence: 'confirmed',
+        title: 'Historic Farm Buildings Group visits Gerna Farm',
+        body: 'Agricultural building historians touring the Downham Hall estate documented Gerna Farm’s tall 1844 stone barn alongside Clay House (1839) and New Close Farm field barn.',
+        sourceLabel: 'Pendle Heritage Centre (2014)',
+        sourceUrl: 'https://www.pendleheritage.co.uk/2014/09/20/historic-farm-buildings-group-lancashire-conference-saturday/'
+      }
+    ];
+
+    const PLACES = [
+      {
+        id: 'gerna-farm',
+        name: 'Gerna Farm (Pendle Road, BB7 4BU)',
+        coords: [53.8908, -2.3335],
+        tag: 'Primary subject (approx. coords)',
+        note: 'Farmstead on the northern flank of Pendle Hill; tall stone barn dated 1844. Bus stop: DOWNHAM, Gerna Farm (by).'
+      },
+      {
+        id: 'gerna-hill',
+        name: 'Gerna Hill (SD 7892 4349)',
+        coords: [53.887216, -2.3221224],
+        tag: 'GBPN228815 · Reef knoll',
+        note: 'Carboniferous Waulsortian limestone reef knoll giving the farm its name (medieval Greenhow / Grenawe).'
+      },
+      {
+        id: 'st-leonards',
+        name: 'St Leonard’s Church, Downham',
+        coords: [53.8931, -2.3267],
+        tag: 'Parish church · Grade II*',
+        note: 'Historic chapelry church serving Gerna Farm. Site of the 4-acre c. 1300 Greenhow endowment and Max Clement’s 2011 funeral.'
+      },
+      {
+        id: 'downham-hall',
+        name: 'Downham Hall & Home Farm',
+        coords: [53.8958, -2.3250],
+        tag: 'Estate seat (Assheton since 1558)',
+        note: 'Seat of the Assheton family (Barons Clitheroe). Home Farm includes a 17th-century aisled barn and 1857 stables.'
+      },
+      {
+        id: 'clay-house',
+        name: 'Clay House Farm',
+        coords: [53.8900, -2.3270],
+        tag: 'Estate neighbour · 1839 barn',
+        note: 'Neighbouring Downham estate farmstead visited with Gerna on the 2014 HFGB tour.'
+      },
+      {
+        id: 'old-well-hall',
+        name: 'Old Well Hall',
+        coords: [53.8932, -2.3258],
+        tag: 'Grade II* listed · BB7 4BW',
+        note: 'Historic manor-side house in Downham village (listed building 1318034).'
+      },
+      {
+        id: 'downham-mill',
+        name: 'Downham Mill',
+        coords: [53.8944, -2.3210],
+        tag: 'Listed building 1072138',
+        note: 'Former corn mill and millpond on Downham Beck.'
+      },
+      {
+        id: 'worsaw-hill',
+        name: 'Worsaw Hill',
+        coords: [53.8858, -2.3450],
+        tag: 'Sister reef knoll',
+        note: 'Prominent limestone reef knoll along the same Clitheroe Reef Belt west of Gerna.'
+      }
+    ];
+
+    const SOURCES = [
+      {
+        title: 'Victoria County History: A History of the County of Lancaster, Vol. 6 (Downham)',
+        url: 'https://www.british-history.ac.uk/vch/lancs/vol6/pp552-558',
+        confidence: 'confirmed',
+        note: 'c. 1300/1305 Greenhow & 1306 Grenawe citations; Dinelay/Greenacres/Assheton descent; 1666 Hearth Tax; 1787 Land Tax; 1873 Great Landowners.'
+      },
+      {
+        title: 'Downham Village Newsletter (August 2011)',
+        url: 'http://www.downhamvillage.org.uk/images/newsletter/newsletter_august_2011.pdf',
+        confidence: 'confirmed',
+        note: 'Obituary “Max never really left Downham” (funeral 11 July 2011), Clement family tenancy (~25 years from post-war), and Colin & Jennie Aspinall at Gerna Farm.'
+      },
+      {
+        title: 'Pendle Heritage Centre — HFGB Lancashire Conference (20 Sep 2014)',
+        url: 'https://www.pendleheritage.co.uk/2014/09/20/historic-farm-buildings-group-lancashire-conference-saturday/',
+        confidence: 'confirmed',
+        note: 'Documents “the incredibly tall Gerna Farm barn of 1844” alongside Clay House (1839) and New Close Farm.'
+      },
+      {
+        title: 'Gazetteer of British Place Names — Gerna Hill (GBPN228815)',
+        url: 'https://gazetteer.org.uk/place/Gerna_Hill,_Lancashire_228815',
+        confidence: 'confirmed',
+        note: 'Grid reference SD 7892 4349 (53.887216, -2.3221224).'
+      },
+      {
+        title: 'Ribble Valley Borough Council Address Directory',
+        url: 'https://www.ribblevalley.gov.uk/directory-record/393592/gerna-farm-pendle-road-downham-clitheroe-lancashire-bb7-4bu',
+        confidence: 'confirmed',
+        note: 'Official postal address: Gerna Farm, Pendle Road, Downham, Clitheroe, Lancashire, BB7 4BU.'
+      },
+      {
+        title: 'Lewis, Topographical Dictionary of England (1848) — Downham',
+        url: 'https://www.british-history.ac.uk/topographical-dict/england/pp84-88',
+        confidence: 'confirmed',
+        note: 'Notes Downham chapelry (~2,900 acres; 1,870 in Downham township) was “nearly all tithe-free.”'
+      },
+      {
+        title: 'Downham Village Newsletter (June 2019) — Estate Barns Talk',
+        url: 'http://www.downhamvillage.org.uk/images/newsletter/newsletter_june_2019.pdf',
+        confidence: 'confirmed',
+        note: 'Summary of Downham History Group talk on estate barn construction, materials, and post-1850 Welsh slate roofs.'
+      },
+      {
+        title: 'Elizabeth Wrigley, A Walk Round Downham (PDF)',
+        url: 'http://www.downhamvillage.org.uk/images/downloads/A%20walk%20round%20Downham.pdf',
+        confidence: 'confirmed',
+        note: 'Context on William II Assheton (b. 1788) and Ralph Assheton (1830–1907) rebuilding estate farms on older sites.'
+      }
+    ];
+
+    // =========================================================================
+    // THEME TOGGLE
+    // =========================================================================
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeColorMeta = document.getElementById('themeColorMeta');
+
+    function applyThemeUI(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('gerna-theme', theme);
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#121613' : '#2f5d3a');
+      if (theme === 'dark') {
+        themeLabel.textContent = 'Light';
+        themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+      } else {
+        themeLabel.textContent = 'Dark';
+        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+    applyThemeUI(document.documentElement.getAttribute('data-theme') || 'light');
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyThemeUI(next);
+    });
+
+    // Toast helper
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    document.getElementById('copyCoordsBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('53.8908, -2.3335');
+        showToast('Copied Gerna Farm coordinates');
+      } catch {
+        showToast('53.8908, -2.3335');
+      }
+    });
+
+    // =========================================================================
+    // TAB NAVIGATION
+    // =========================================================================
+    let leafletMap = null;
+    const markersById = {};
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `tab-${tabId}`));
+      document.querySelectorAll('[data-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+      if (tabId === 'map') {
+        initMap();
+        setTimeout(() => leafletMap && leafletMap.invalidateSize(), 60);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // TIMELINE RENDER
+    // =========================================================================
+    let currentFilter = 'all';
+    const timelineList = document.getElementById('timelineList');
+    const searchInput = document.getElementById('timelineSearch');
+
+    function updateCounts() {
+      document.getElementById('count-all').textContent = TIMELINE.length;
+      document.getElementById('count-confirmed').textContent = TIMELINE.filter(i => i.confidence === 'confirmed').length;
+      document.getElementById('count-likely').textContent = TIMELINE.filter(i => i.confidence === 'likely').length;
+      document.getElementById('count-lead').textContent = TIMELINE.filter(i => i.confidence === 'lead').length;
+    }
+
+    function badgeLabel(c) {
+      return c === 'confirmed' ? 'Confirmed' : c === 'likely' ? 'Likely' : 'Open Lead';
+    }
+
+    function renderTimeline() {
+      const q = searchInput.value.trim().toLowerCase();
+      const items = TIMELINE.filter(item => {
+        if (currentFilter !== 'all' && item.confidence !== currentFilter) return false;
+        if (q) {
+          const hay = `${item.date} ${item.era} ${item.title} ${item.body}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!items.length) {
+        timelineList.innerHTML = `<div class="card"><p>No timeline entries match your filter.</p></div>`;
+        return;
+      }
+
+      timelineList.innerHTML = items.map(item => `
+        <article class="tl-item">
+          <div class="tl-dot ${item.confidence}"></div>
+          <div class="tl-head">
+            <span class="tl-date">${item.date}</span>
+            <div class="tl-badges">
+              <span class="badge badge-era">${item.era}</span>
+              <span class="badge badge-${item.confidence}">${badgeLabel(item.confidence)}</span>
+            </div>
+          </div>
+          <h3 class="tl-title">${item.title}</h3>
+          <p class="tl-body">${item.body}</p>
+          <div class="tl-meta">
+            ${item.sourceUrl ? `<a class="btn-link ${item.confidence === 'lead' ? 'btn-primary' : ''}" href="${item.sourceUrl}" target="_blank" rel="noopener">${item.sourceLabel} ↗</a>` : ''}
+            ${item.altUrl ? `<a class="btn-link" href="${item.altUrl}" target="_blank" rel="noopener">${item.altLabel} ↗</a>` : ''}
+            ${item.actionTab ? `<button class="btn-link btn-primary" data-jump-tab="${item.actionTab}">${item.sourceLabel} →</button>` : ''}
+          </div>
+        </article>
+      `).join('');
+
+      timelineList.querySelectorAll('[data-jump-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab));
+      });
+    }
+
+    document.querySelectorAll('#confidenceFilters .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        currentFilter = chip.dataset.filter;
+        document.querySelectorAll('#confidenceFilters .chip').forEach(c => c.classList.toggle('active', c === chip));
+        renderTimeline();
+      });
+    });
+    searchInput.addEventListener('input', renderTimeline);
+
+    // =========================================================================
+    // MAP INIT
+    // =========================================================================
+    function initMap() {
+      if (leafletMap) return;
+      const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      });
+      const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+        maxZoom: 17,
+        attribution: 'Map data: &copy; OpenStreetMap, SRTM | Style: &copy; OpenTopoMap'
+      });
+      const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Tiles &copy; Esri'
+      });
+
+      leafletMap = L.map('map', {
+        center: GERNA_COORDS,
+        zoom: 15,
+        layers: [topo]
+      });
+
+      L.control.layers({
+        'Topographic (Contours)': topo,
+        'OpenStreetMap': osm,
+        'Satellite (Esri)': sat
+      }).addTo(leafletMap);
+
+      PLACES.forEach((p, idx) => {
+        const isPrimary = idx === 0;
+        const marker = L.circleMarker(p.coords, {
+          radius: isPrimary ? 10 : 7,
+          color: '#ffffff',
+          weight: 2,
+          fillColor: isPrimary ? '#2f5d3a' : (p.id === 'gerna-hill' ? '#a67432' : '#3d5a73'),
+          fillOpacity: 0.95
+        }).addTo(leafletMap);
+
+        marker.bindPopup(`
+          <div style="font-family:var(--font-sans);min-width:190px">
+            <strong style="display:block;margin-bottom:3px">${p.name}</strong>
+            <span style="display:block;font-size:11px;color:#555;margin-bottom:5px">${p.tag}</span>
+            <p style="margin:0;font-size:12px;line-height:1.4">${p.note}</p>
+          </div>
+        `);
+        markersById[p.id] = marker;
+        if (isPrimary) marker.openPopup();
+      });
+
+      const placeList = document.getElementById('placeList');
+      placeList.innerHTML = PLACES.map(p => `
+        <button class="place-pill" data-place-id="${p.id}">
+          <strong>${p.name}</strong>
+          <span>${p.tag}</span>
+        </button>
+      `).join('');
+
+      placeList.querySelectorAll('[data-place-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PLACES.find(x => x.id === btn.dataset.placeId);
+          if (p && leafletMap) {
+            leafletMap.flyTo(p.coords, 16, { duration: 0.6 });
+            markersById[p.id].openPopup();
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // CENSUS & SOURCES TABLES
+    // =========================================================================
+    function renderTables() {
+      document.getElementById('censusTableBody').innerHTML = CENSUS_LINKS.map(c => `
+        <tr>
+          <td><strong>${c.year}</strong></td>
+          <td><code>${c.series}</code></td>
+          <td><span class="badge badge-lead">${c.status}</span></td>
+          <td>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <a class="btn-link btn-primary" target="_blank" rel="noopener" href="${fsUrl(c.collectionId, 'Gerna')}">Search “Gerna” ↗</a>
+              <a class="btn-link" target="_blank" rel="noopener" href="${fsUrl(c.collectionId, '')}">All Downham ↗</a>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('sourcesTableBody').innerHTML = SOURCES.map(s => `
+        <tr>
+          <td><a href="${s.url}" target="_blank" rel="noopener"><strong>${s.title}</strong> ↗</a></td>
+          <td><span class="badge badge-${s.confidence}">${badgeLabel(s.confidence)}</span></td>
+          <td>${s.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Init
+    updateCounts();
+    renderTimeline();
+    renderTables();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
